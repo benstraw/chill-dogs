@@ -2852,6 +2852,17 @@
       "provider": "impact",
       "verdict": "integration-failure",
       "detail": "impact: auth; availability unknown."
+    },
+    {
+      "listing": "chewy:https://www.chewy.com/dp/132883",
+      "at": "2026-11-28T23:57:54.417Z",
+      "source": "live",
+      "provider": "impact",
+      "verdict": "available",
+      "detail": "Impact-reported availability; feed data is not a real-time storefront guarantee.",
+      "identityVerified": true,
+      "title": "Dog Gone Smart Dirty Dog Super Absorbent Fast-Drying Microfiber Shammy Towel, Grey, 31 x 13-in",
+      "stock": "InStock"
     }
   ],
   "reviews": {},
@@ -4752,7 +4763,7 @@
       "integration": "impact",
       "run": "46204045590-1",
       "reserved": 3,
-      "used": 0,
+      "used": 3,
       "at": "2026-11-28T23:57:54.417Z"
     }
   ],
