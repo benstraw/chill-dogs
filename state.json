@@ -2844,6 +2844,14 @@
       "identityVerified": true,
       "title": "Water & Woods Braided Rope Slip Dog Leash, Green",
       "stock": "InStock"
+    },
+    {
+      "listing": "chewy:https://www.chewy.com/dp/132883",
+      "at": "2026-11-28T23:51:58.950Z",
+      "source": "live",
+      "provider": "impact",
+      "verdict": "integration-failure",
+      "detail": "impact: auth; availability unknown."
     }
   ],
   "reviews": {},
@@ -4736,7 +4744,7 @@
       "integration": "impact",
       "run": "46203595684-1",
       "reserved": 6,
-      "used": 0,
+      "used": 3,
       "at": "2026-11-28T23:51:58.950Z"
     }
   ],
