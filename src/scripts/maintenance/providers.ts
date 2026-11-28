@@ -13,11 +13,13 @@ export function chewyDestination(value: string): string | undefined {
     return id ? `https://www.chewy.com/dp/${id}` : undefined;
   } catch { return; }
 }
-export function trackingBase(value: string): string | undefined {
+export function trackingBase(value: unknown): string | undefined {
   try {
-    const url = new URL(value);
+    if (typeof value !== 'string') return;
+    const url = new URL(value.startsWith('//') ? `https:${value}` : value);
     const path = url.pathname.replace(/\/$/, '');
-    return url.protocol === 'https:' && url.hostname === 'chewy.sjv.io' && /^\/c\/\d+\/\d+\/\d+$/.test(path) ? `${url.origin}${path}` : undefined;
+    // Compare public tracking identity only; never visit or retain the returned URL.
+    return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password && !url.port && url.hostname === 'chewy.sjv.io' && /^\/c\/\d{1,20}\/\d{1,20}\/\d{1,20}$/.test(path) ? `https://chewy.sjv.io${path}` : undefined;
   } catch { return; }
 }
 export function stockVerdict(value: unknown): 'available' | 'unavailable' | 'unknown' {
@@ -157,16 +159,26 @@ export async function checkChewy(listings: Listing[], state: State, broker: Requ
   const sid = env.IMPACT_ACCOUNT_SID!, catalog = env.CHEWY_IMPACT_CATALOG_ID!;
   const headers = { Accept: 'application/json', Authorization: `Basic ${Buffer.from(`${sid}:${env.IMPACT_AUTH_TOKEN}`).toString('base64')}` };
   const endpoint = (path: string) => new URL(`https://api.impact.com/Mediapartners/${encodeURIComponent(sid)}${path}`);
+  let phase = 'program', evidence = '';
   try {
     const program = record(await broker.json('impact', endpoint(`/Campaigns/${encodeURIComponent(env.CHEWY_IMPACT_CAMPAIGN_ID!)}`), headers));
-    if (String(program.CampaignId) !== env.CHEWY_IMPACT_CAMPAIGN_ID || !/\bchewy\b/i.test(`${program.CampaignName ?? ''} ${program.AdvertiserName ?? ''}`)) throw new RequestError('schema', 'impact');
+    if (String(program.CampaignId) !== env.CHEWY_IMPACT_CAMPAIGN_ID || !/\bchewy\b/i.test(`${program.CampaignName ?? ''} ${program.AdvertiserName ?? ''}`)) {
+      evidence = 'Configured program identity was not confirmed as Chewy.';
+      throw new RequestError('schema', 'impact');
+    }
+    phase = 'tracking';
     const ad = record(await broker.json('impact', endpoint(`/Ads/${encodeURIComponent(env.CHEWY_IMPACT_AD_ID!)}/TrackingLink`), headers));
-    const base = trackingBase(ad.TrackingLink ?? '');
+    const base = trackingBase(ad.TrackingLink);
     const bases = new Set(listings.map((l) => trackingBase(l.url)).filter((value): value is string => Boolean(value)));
-    if (!base || bases.size !== 1 || !bases.has(base) || !base.endsWith(`/${env.CHEWY_IMPACT_AD_ID}/${env.CHEWY_IMPACT_CAMPAIGN_ID}`)) throw new RequestError('schema', 'impact');
+    if (!base || bases.size !== 1 || !bases.has(base) || !base.endsWith(`/${env.CHEWY_IMPACT_AD_ID}/${env.CHEWY_IMPACT_CAMPAIGN_ID}`)) {
+      // Only allowlisted public identity is printable. Raw payloads, query strings,
+      // account SIDs, and authentication responses must never enter the report.
+      evidence = `Returned tracking base: ${base ?? (typeof ad.TrackingLink === 'string' ? 'unrecognized URL' : 'TrackingLink string missing')}. Site tracking bases: ${[...bases].sort().join(', ') || 'none recognized'}. Configured ad/campaign match: ${base ? String(base.endsWith(`/${env.CHEWY_IMPACT_AD_ID}/${env.CHEWY_IMPACT_CAMPAIGN_ID}`)) : 'unknown'}.`;
+      throw new RequestError('schema', 'impact');
+    }
   } catch (error) {
     const kind = error instanceof RequestError ? error.kind : 'schema';
-    return { ...c, status: ['quota', 'budget', 'transient'].includes(kind) ? 'partial' : 'integration failure', detail: `Impact verification: ${kind}. Authenticated program and matching tracking base were not both verified.`, failed: ['quota', 'budget', 'transient'].includes(kind) ? 0 : 1 };
+    return { ...c, status: ['quota', 'budget', 'transient'].includes(kind) ? 'partial' : 'integration failure', detail: `Impact ${phase} verification: ${kind}. ${evidence || 'Request did not return a verified response.'} Authenticated program and matching tracking base were not both verified.`, failed: ['quota', 'budget', 'transient'].includes(kind) ? 0 : 1 };
   }
   const mapped = listings.filter((l) => l.itemId && l.catalogId === catalog);
   const selected = smoke ? [...mapped].sort((a, b) => a.key.localeCompare(b.key)).slice(0, 1) : selectListings(mapped, state, at, 8);

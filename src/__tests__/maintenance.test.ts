@@ -134,11 +134,12 @@ describe('merchant observations', () => {
     const fetcher = vi.fn(); const c = await checkChewy([chewy], emptyState(), broker(emptyState(), 'impact', fetcher), { HTTPS_PROXY: 'proxy', CHEWY_IMPACT_BASE_URL: chewy.url }, at, true, async () => {});
     expect(c.status).toBe('not configured'); expect(fetcher).not.toHaveBeenCalled();
   });
-  it('authenticates program, compares tracking base, then verifies a referenced item', async () => {
+  it.each(['https:', 'http:', ''])('authenticates program and tracking identity with %s links, then verifies a referenced item', async (protocol) => {
     const fetcher = vi.fn(async (_url: string | URL, init?: RequestInit) => {
       expect((init?.headers as any).Authorization).toBe(`Basic ${Buffer.from('fixture-sid:fixture-token').toString('base64')}`);
       const path = new URL(_url).pathname;
-      return json(path.endsWith('/Campaigns/32975') ? { CampaignId: '32975', CampaignName: 'Chewy' } : path.endsWith('/TrackingLink') ? { TrackingLink: 'https://chewy.sjv.io/c/7067825/3054490/32975' } : chewyPayload());
+      expect(new URL(_url).protocol).toBe('https:');
+      return json(path.endsWith('/Campaigns/32975') ? { CampaignId: '32975', CampaignName: 'Chewy' } : path.endsWith('/TrackingLink') ? { TrackingLink: `${protocol}//chewy.sjv.io/c/7067825/3054490/32975?secret=discarded` } : chewyPayload());
     });
     const state = emptyState(); const b = broker(state, 'impact', fetcher);
     const shortLink = { ...chewy, key: 'chewy:short-link', url: 'https://chewy.sjv.io/example', itemId: undefined };
@@ -146,14 +147,29 @@ describe('merchant observations', () => {
     expect(c.status).toBe('partial'); expect(c.failed).toBe(0); expect(c.unknown).toBe(1); expect(c.checked).toBe(1); expect(b.ledger.used).toBe(3);
     expect(String(fetcher.mock.calls[2][0])).toContain('/Item/product_24727_306301');
   });
+  it('rejects unsafe or unrecognizable tracking identities without retaining the response', async () => {
+    for (const value of [undefined, {}, 'https://fixture-sid:fixture-token@chewy.sjv.io/c/7067825/3054490/32975', 'https://chewy.sjv.io:444/c/7067825/3054490/32975', 'https://foreign.test/c/7067825/3054490/32975', 'javascript://chewy.sjv.io/c/7067825/3054490/32975', 'https://chewy.sjv.io/short']) {
+      expect(trackingBase(value)).toBeUndefined();
+      const fetcher = vi.fn(async (url: string | URL) => json(new URL(url).pathname.includes('/Campaigns/') ? { CampaignId: '32975', CampaignName: 'Chewy' } : { TrackingLink: value, Uri: '/fixture-sid', AuthToken: 'fixture-token' }));
+      const state = emptyState();
+      const c = await checkChewy([chewy], state, broker(state, 'impact', fetcher), env, at, true, async () => {});
+      expect(c.status).toBe('integration failure'); expect(c.detail).toContain('Impact tracking verification: schema');
+      expect(c.detail).toContain(trackingBase(chewy.url)); expect(c.detail).not.toMatch(/fixture-sid|fixture-token|foreign\.test|javascript/);
+      expect(state.observations).toHaveLength(0); expect(fetcher).toHaveBeenCalledTimes(2);
+    }
+  });
   it.each(['auth', 'wrong-program', 'wrong-partner', 'wrong-ad', 'schema'])('reports Chewy verification failure: %s', async (failure) => {
     const fetcher = vi.fn(async (url: string | URL) => {
       if (failure === 'auth') return json({}, 401);
       if (new URL(url).pathname.includes('/Campaigns/')) return json({ CampaignId: '32975', CampaignName: failure === 'wrong-program' ? 'Other' : 'Chewy' });
-      return json({ TrackingLink: failure === 'wrong-partner' ? 'https://chewy.sjv.io/c/999/3054490/32975' : failure === 'wrong-ad' ? 'https://chewy.sjv.io/c/7067825/1/32975' : undefined });
+      return json({ TrackingLink: failure === 'wrong-partner' ? 'https://chewy.sjv.io/c/999/3054490/32975?token=fixture-token' : failure === 'wrong-ad' ? 'https://chewy.sjv.io/c/7067825/1/32975' : undefined });
     });
     const c = await checkChewy([chewy], emptyState(), broker(emptyState(), 'impact', fetcher), env, at, true, async () => {});
     expect(c.status).toBe('integration failure'); expect(c.checked).toBe(0);
+    expect(c.detail).toContain(`Impact ${['auth', 'wrong-program'].includes(failure) ? 'program' : 'tracking'} verification:`);
+    if (failure === 'wrong-partner') expect(c.detail).toContain('Returned tracking base: https://chewy.sjv.io/c/999/3054490/32975.');
+    if (failure === 'wrong-ad') expect(c.detail).toContain('Configured ad/campaign match: false');
+    expect(c.detail).not.toMatch(/fixture-token|fixture-sid|\?token/);
   });
   it('caps weekly Impact coverage including verification, transient retries, and 404 item responses', async () => {
     const state = emptyState(); let n = 0;

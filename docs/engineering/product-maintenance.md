@@ -85,6 +85,13 @@ password. See [Impact credential guidance](https://impact.com/partnerships/get-m
    currently referenced cache-backed item, and validate its returned identity and
    decoded canonical destination. A cached tracking-base fallback is not a pass.
    Its observation includes timestamp and Impact stock when supplied.
+   If verification fails, the report names the program or tracking phase. A
+   tracking mismatch shows only recognized public partner/ad/campaign bases,
+   without response bodies, account SIDs, credentials, or query strings. Compare
+   the returned base with the site before changing credentials or affiliate links.
+   HTTP, HTTPS, and protocol-relative tracking links compare by the same identity;
+   every API request still uses HTTPS. Foreign hosts and credential-bearing URLs
+   fail verification. A different partner, ad, or campaign is never accepted.
 3. After a successful smoke test, set `MAINTENANCE_LIVE_ENABLED=true` and dispatch
    `mode: live`. Verify both integrations' coverage, request ledgers, artifacts,
    and the issue. A completed smoke test releases its unused reservation, so the
