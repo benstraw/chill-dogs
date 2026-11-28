@@ -162,7 +162,7 @@ export async function checkChewy(listings: Listing[], state: State, broker: Requ
     if (String(program.CampaignId) !== env.CHEWY_IMPACT_CAMPAIGN_ID || !/\bchewy\b/i.test(`${program.CampaignName ?? ''} ${program.AdvertiserName ?? ''}`)) throw new RequestError('schema', 'impact');
     const ad = record(await broker.json('impact', endpoint(`/Ads/${encodeURIComponent(env.CHEWY_IMPACT_AD_ID!)}/TrackingLink`), headers));
     const base = trackingBase(ad.TrackingLink ?? '');
-    const bases = new Set(listings.map((l) => trackingBase(l.url)));
+    const bases = new Set(listings.map((l) => trackingBase(l.url)).filter((value): value is string => Boolean(value)));
     if (!base || bases.size !== 1 || !bases.has(base) || !base.endsWith(`/${env.CHEWY_IMPACT_AD_ID}/${env.CHEWY_IMPACT_CAMPAIGN_ID}`)) throw new RequestError('schema', 'impact');
   } catch (error) {
     const kind = error instanceof RequestError ? error.kind : 'schema';
