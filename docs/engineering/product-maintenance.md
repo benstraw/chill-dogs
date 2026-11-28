@@ -107,8 +107,13 @@ mapping work; a Chewy `/dp/` identifier is never substituted for an Impact item 
 Mapping requires a unique cached `Id`/catalog identity and matching decoded URL,
 not a similar title. An item-endpoint 404 means mapping/feed uncertainty, not proof
 that a storefront listing was discontinued.
-When supplied, the cached resource `Uri` must match that identity; its `Item` or
-`Items` endpoint form is retained without retaining the cached account SID.
+When supplied, the cached resource `Uri` must match that identity. Both legacy
+`Item` and current `Items` cache paths are recognized without retaining the cached
+account SID. Live requests always use the documented
+[`/Catalogs/<CatalogId>/Items/<Id>` endpoint](https://impact-enterprise-group.readme.io/impact-publisher/reference/retrieve-catalog-item).
+Catalog failures appear in the coverage summary and issue, including HTTP 401 or
+403 when supplied. A denied request is an integration problem, never evidence
+that a product is unavailable.
 
 ## Request safety and history
 

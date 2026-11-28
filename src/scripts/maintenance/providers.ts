@@ -58,7 +58,7 @@ export function chewyObservation(payload: unknown, listing: Listing, at: string,
 }
 
 export class RequestError extends Error {
-  constructor(public kind: 'budget' | 'quota' | 'auth' | 'missing' | 'transient' | 'schema' | 'http', public provider: string) {
+  constructor(public kind: 'budget' | 'quota' | 'auth' | 'missing' | 'transient' | 'schema' | 'http', public provider: string, public status?: number) {
     super(`${provider}: ${kind}`);
   }
 }
@@ -74,7 +74,7 @@ export class RequestBroker {
       try {
         const response = await this.fetchImpl(url, { headers, signal: AbortSignal.timeout(15_000), redirect: 'error' });
         if (response.status === 429 || response.status === 402) throw new RequestError('quota', provider);
-        if ([401, 403].includes(response.status)) throw new RequestError('auth', provider);
+        if ([401, 403].includes(response.status)) throw new RequestError('auth', provider, response.status);
         if (response.status === 404) throw new RequestError('missing', provider);
         if (response.status >= 500 || response.status === 408) throw new RequestError('transient', provider);
         if (!response.ok) throw new RequestError('http', provider);
@@ -103,7 +103,7 @@ function observeFailure(error: unknown, listing: Listing, provider: string, at: 
   const kind = error instanceof RequestError ? error.kind : 'schema';
   return { listing: listing.key, at, source: 'live', provider,
     verdict: kind === 'missing' ? 'missing-item' : ['auth', 'schema', 'http'].includes(kind) ? 'integration-failure' : 'unknown',
-    detail: kind === 'missing' ? 'Item endpoint returned 404; mapping or feed may have changed. Storefront discontinuation is unproven.' : `${provider}: ${kind}; availability unknown.` };
+    detail: kind === 'missing' ? 'Item endpoint returned 404; mapping or feed may have changed. Storefront discontinuation is unproven.' : `${provider}: ${kind}${error instanceof RequestError && error.status ? ` (HTTP ${error.status})` : ''}; availability unknown.` };
 }
 function count(c: Coverage, observation: Observation) {
   c.skipped--; c.checked++;
@@ -191,12 +191,15 @@ export async function checkChewy(listings: Listing[], state: State, broker: Requ
     if (broker.ledger.used >= broker.ledger.reserved) break;
     const usedBeforeListing = broker.ledger.used;
     let observation: Observation;
-    try { observation = chewyObservation(await broker.json('impact', endpoint(`/Catalogs/${encodeURIComponent(catalog)}/${listing.itemEndpoint === 'Item' ? 'Item' : 'Items'}/${encodeURIComponent(listing.itemId!)}`), headers), listing, at); }
+    // Cached Uri validates identity, but its legacy /Item/ spelling is not the
+    // current API contract. Always request the documented /Items/<Id> resource.
+    try { observation = chewyObservation(await broker.json('impact', endpoint(`/Catalogs/${encodeURIComponent(catalog)}/Items/${encodeURIComponent(listing.itemId!)}`), headers), listing, at); }
     catch (error) {
       if (broker.ledger.used === usedBeforeListing) break;
       observation = observeFailure(error, listing, 'impact', at);
     }
     state.observations.push(observation); count(c, observation); await save();
+    if (observation.verdict === 'integration-failure') c.detail += ` Catalog ${catalog}, item ${listing.itemId}: ${observation.detail}`;
     if (broker.stopped.has('impact')) break;
   }
   c.budgetLimited = Math.max(0, selected.length - c.checked); c.skipped -= c.budgetLimited;

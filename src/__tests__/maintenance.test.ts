@@ -51,7 +51,7 @@ describe('durable request allowances', () => {
   });
   it.each([429, 402, 401, 403])('stops a provider on HTTP %s', async (status) => {
     const fetcher = vi.fn(async () => json({}, status)); const b = broker(emptyState(), 'amazon', fetcher);
-    await b.json('serpapi', new URL('https://example.test')).catch(() => {});
+    await expect(b.json('serpapi', new URL('https://example.test'))).rejects.toMatchObject([401, 403].includes(status) ? { kind: 'auth', status } : { kind: 'quota' });
     await b.json('serpapi', new URL('https://example.test')).catch(() => {});
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
@@ -139,13 +139,14 @@ describe('merchant observations', () => {
       expect((init?.headers as any).Authorization).toBe(`Basic ${Buffer.from('fixture-sid:fixture-token').toString('base64')}`);
       const path = new URL(_url).pathname;
       expect(new URL(_url).protocol).toBe('https:');
+      if (path.includes('/Catalogs/')) expect(path).toBe('/Mediapartners/fixture-sid/Catalogs/24727/Items/product_24727_306301');
       return json(path.endsWith('/Campaigns/32975') ? { CampaignId: '32975', CampaignName: 'Chewy' } : path.endsWith('/TrackingLink') ? { TrackingLink: `${protocol}//chewy.sjv.io/c/7067825/3054490/32975?secret=discarded` } : chewyPayload());
     });
     const state = emptyState(); const b = broker(state, 'impact', fetcher);
     const shortLink = { ...chewy, key: 'chewy:short-link', url: 'https://chewy.sjv.io/example', itemId: undefined };
     const c = await checkChewy([{ ...chewy, itemEndpoint: 'Item' }, shortLink], state, b, env, at, true, async () => {});
     expect(c.status).toBe('partial'); expect(c.failed).toBe(0); expect(c.unknown).toBe(1); expect(c.checked).toBe(1); expect(b.ledger.used).toBe(3);
-    expect(String(fetcher.mock.calls[2][0])).toContain('/Item/product_24727_306301');
+    expect(String(fetcher.mock.calls[2][0])).toContain('/Items/product_24727_306301');
   });
   it('rejects unsafe or unrecognizable tracking identities without retaining the response', async () => {
     for (const value of [undefined, {}, 'https://fixture-sid:fixture-token@chewy.sjv.io/c/7067825/3054490/32975', 'https://chewy.sjv.io:444/c/7067825/3054490/32975', 'https://foreign.test/c/7067825/3054490/32975', 'javascript://chewy.sjv.io/c/7067825/3054490/32975', 'https://chewy.sjv.io/short']) {
@@ -171,12 +172,17 @@ describe('merchant observations', () => {
     if (failure === 'wrong-ad') expect(c.detail).toContain('Configured ad/campaign match: false');
     expect(c.detail).not.toMatch(/fixture-token|fixture-sid|\?token/);
   });
-  it('caps weekly Impact coverage including verification, transient retries, and 404 item responses', async () => {
+  it.each([404, 403])('caps Impact checks including verification, retries, and item HTTP %s', async (status) => {
     const state = emptyState(); let n = 0;
-    const fetcher = vi.fn(async () => { n++; return n === 1 ? json({ CampaignId: '32975', AdvertiserName: 'Chewy' }) : n === 2 ? json({ TrackingLink: trackingBase(chewy.url) }) : n % 2 ? json({}, 503) : json({}, 404); });
+    const fetcher = vi.fn(async () => { n++; return n === 1 ? json({ CampaignId: '32975', AdvertiserName: 'Chewy' }) : n === 2 ? json({ TrackingLink: trackingBase(chewy.url) }) : n % 2 ? json({}, 503) : json({}, status); });
     const items = Array.from({ length: 12 }, (_, i) => ({ ...chewy, key: `chewy:${i}` }));
     const c = await checkChewy(items, state, broker(state, 'impact', fetcher), env, at, false, async () => {});
-    expect(fetcher).toHaveBeenCalledTimes(10); expect(c.budgetLimited).toBeGreaterThan(0); expect(state.observations.every((o) => o.verdict === 'missing-item')).toBe(true);
+    expect(fetcher).toHaveBeenCalledTimes(status === 404 ? 10 : 4); expect(c.budgetLimited).toBeGreaterThan(0);
+    expect(state.observations.every((o) => o.verdict === (status === 404 ? 'missing-item' : 'integration-failure'))).toBe(true);
+    if (status === 403) {
+      expect(c.status).toBe('integration failure'); expect(c.detail).toContain('Catalog 24727, item product_24727_306301: impact: auth (HTTP 403)');
+      expect(c.detail).not.toMatch(/fixture-sid|fixture-token/);
+    }
   });
 });
 
