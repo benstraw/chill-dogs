@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T23:51:58.950Z",
+  "generatedAt": "2026-11-28T23:57:54.417Z",
   "mode": "chewy-smoke",
   "inventory": [
     {
@@ -12820,13 +12820,16 @@
       },
       "latestObservation": {
         "listing": "chewy:https://www.chewy.com/dp/132883",
-        "at": "2026-11-28T23:51:58.950Z",
+        "at": "2026-11-28T23:57:54.417Z",
         "source": "live",
         "provider": "impact",
-        "verdict": "integration-failure",
-        "detail": "impact: auth; availability unknown."
+        "verdict": "available",
+        "detail": "Impact-reported availability; feed data is not a real-time storefront guarantee.",
+        "identityVerified": true,
+        "title": "Dog Gone Smart Dirty Dog Super Absorbent Fast-Drying Microfiber Shammy Towel, Grey, 31 x 13-in",
+        "stock": "InStock"
       },
-      "providerCheckedAt": "2026-11-28T23:51:58.950Z",
+      "providerCheckedAt": "2026-11-28T23:57:54.417Z",
       "cacheAgeDays": 106
     },
     {
@@ -14477,17 +14480,6 @@
   ],
   "findings": [
     {
-      "id": "setup-chewy",
-      "productId": "integration-chewy",
-      "name": "chewy integration",
-      "priority": 1,
-      "evidence": "Impact-reported availability, not guaranteed storefront stock.",
-      "action": "Repair the integration using sanitized logs and fixture tests; do not mark products unavailable.",
-      "at": "2026-11-28T23:51:58.950Z",
-      "pages": [],
-      "fingerprint": "9c7b52b8de5d0db1"
-    },
-    {
       "id": "mapping-thundershirt-classic-https---chewy-sjv-io-aNAy2R",
       "priority": 3,
       "evidence": "No unique Impact item ID maps from existing cache to the canonical Chewy destination.",
@@ -14502,7 +14494,7 @@
         "/calming/car-anxiety-for-dogs/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f12ee8520401cad6"
     },
     {
@@ -14518,7 +14510,7 @@
         "/calming/car-anxiety-for-dogs/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "d573a57f71c405e4"
     },
     {
@@ -14534,7 +14526,7 @@
         "/calming/best-lick-mats-for-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "1b42c9d4352101e4"
     },
     {
@@ -14549,7 +14541,7 @@
         "/calming/best-calming-products-for-anxious-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "59e3957c69732437"
     },
     {
@@ -14564,7 +14556,7 @@
         "/calming/best-calming-products-for-anxious-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "59e3957c69732437"
     },
     {
@@ -14593,7 +14585,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4b84ac0fff10d33a"
     },
     {
@@ -14607,7 +14599,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4b84ac0fff10d33a"
     },
     {
@@ -14621,7 +14613,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4b84ac0fff10d33a"
     },
     {
@@ -14635,7 +14627,7 @@
       "pages": [
         "/calming/best-calming-products-for-anxious-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c148e270b19e99ac"
     },
     {
@@ -14649,7 +14641,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -14663,7 +14655,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14677,7 +14669,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14691,7 +14683,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14705,7 +14697,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14719,7 +14711,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14733,7 +14725,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14747,7 +14739,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -14761,7 +14753,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -14775,7 +14767,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -14789,7 +14781,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14803,7 +14795,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14817,7 +14809,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14831,7 +14823,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14845,7 +14837,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14859,7 +14851,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14873,7 +14865,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14887,7 +14879,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14915,7 +14907,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14929,7 +14921,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14943,7 +14935,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14957,7 +14949,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14971,7 +14963,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14985,7 +14977,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -14999,7 +14991,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15013,7 +15005,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15027,7 +15019,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4b84ac0fff10d33a"
     },
     {
@@ -15041,7 +15033,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4b84ac0fff10d33a"
     },
     {
@@ -15055,7 +15047,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15069,7 +15061,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15083,7 +15075,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15097,7 +15089,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15111,7 +15103,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15125,7 +15117,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15139,7 +15131,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15153,7 +15145,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15167,7 +15159,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15181,7 +15173,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15195,7 +15187,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15209,7 +15201,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15223,7 +15215,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4b84ac0fff10d33a"
     },
     {
@@ -15237,7 +15229,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15251,7 +15243,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15265,7 +15257,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15279,7 +15271,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15293,7 +15285,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15307,7 +15299,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15321,7 +15313,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15335,7 +15327,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15349,7 +15341,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15363,7 +15355,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15377,7 +15369,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15405,7 +15397,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15419,7 +15411,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15433,7 +15425,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15447,7 +15439,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15461,7 +15453,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15475,7 +15467,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15489,7 +15481,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15503,7 +15495,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15517,7 +15509,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15531,7 +15523,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15545,7 +15537,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15559,7 +15551,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15573,7 +15565,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15587,7 +15579,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15601,7 +15593,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15615,7 +15607,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15629,7 +15621,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15643,7 +15635,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15657,7 +15649,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15671,7 +15663,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15685,7 +15677,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15699,7 +15691,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a6063ca94dc7f440"
     },
     {
@@ -15713,7 +15705,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15727,7 +15719,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15741,7 +15733,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "77e03a6e713da862"
     },
     {
@@ -15751,7 +15743,7 @@
       "priority": 4,
       "evidence": "53 unused cache files: src/data/amazon-products/AIRTAG2G1PK-TBD.json, src/data/amazon-products/B00074W3RW.json, src/data/amazon-products/B00MEKF5HC.json, src/data/amazon-products/B01DS73GTI.json, src/data/amazon-products/B01F74MQWS.json, src/data/amazon-products/B07D5FTGP7.json, src/data/amazon-products/B07GWH682Y.json, src/data/amazon-products/B07H7TTVYX.json, src/data/amazon-products/B07JZ31KX9.json, src/data/amazon-products/B07JZ3SRJP.json, src/data/amazon-products/B07KCYLP8V.json, src/data/amazon-products/B07N9MMCG7.json, src/data/amazon-products/B088R2L3BW.json, src/data/amazon-products/B08BHJFSJ4.json, src/data/amazon-products/B08BS3CPYC.json, src/data/amazon-products/B08D66HCXW.json, src/data/amazon-products/B08TW84CR1.json, src/data/amazon-products/B09P2Y69TS.json, src/data/amazon-products/B09RVPFZ4S.json, src/data/amazon-products/B0BJ39ZJ2C.json, src/data/amazon-products/B0BXF9YYZD.json, src/data/amazon-products/B0C73DR7T7.json, src/data/amazon-products/B0CCDVNH7N.json, src/data/amazon-products/B0CFYJM6HN.json, src/data/amazon-products/B0CGDGJJ13.json, src/data/amazon-products/B0CKB9QL2P.json, src/data/amazon-products/B0CQTM5KQ1.json, src/data/amazon-products/B0CQTMR8ZR.json, src/data/amazon-products/B0CR1CHFCR.json, src/data/amazon-products/B0D5B56X9V.json, src/data/amazon-products/B0D8SBZH35.json, src/data/amazon-products/B0DCGQLJJ8.json, src/data/amazon-products/B0DDZL82M2.json, src/data/amazon-products/B0DTH4195V.json, src/data/amazon-products/B0DWZLB7LX.json, src/data/amazon-products/B0F195T7ZW.json, src/data/amazon-products/B0F8C6FD6P.json, src/data/amazon-products/B0F99KSBK5.json, src/data/amazon-products/B0FBW14G9W.json, src/data/amazon-products/B0FGX7Q8DD.json, src/data/amazon-products/B0FPX7YVDM.json, src/data/amazon-products/B0FR2ND2YM.json, src/data/amazon-products/B0FVZJ1S1Z.json, src/data/amazon-products/B0FX3K6J7H.json, src/data/amazon-products/B0G3VQJKLT.json, src/data/amazon-products/B0G595GGPQ.json, src/data/amazon-products/B0GH81LJY9.json, src/data/amazon-products/B0GJZ78NMB.json, src/data/amazon-products/B0GKF9S14N.json, src/data/amazon-products/B0GKFDC69H.json, src/data/amazon-products/B0GRGDVZ21.json, src/data/amazon-products/B0H1VCRRDV.json, src/data/amazon-products/B0H4SM47HW.json",
       "action": "Review the full inventory and remove unused raw cache files and manifest entries in a normal PR.",
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "pages": [],
       "fingerprint": "1c1069b46c08e09c"
     },
@@ -15763,7 +15755,7 @@
       "productId": "kindtail-collapsible-crate",
       "name": "KindTail Collapsible Dog Crate",
       "pages": [],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "bda5ec3d61760512"
     },
     {
@@ -15774,7 +15766,7 @@
       "productId": "midwest-icrate",
       "name": "MidWest iCrate Dog Crate",
       "pages": [],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "bda5ec3d61760512"
     },
     {
@@ -15792,7 +15784,7 @@
         "/calming/car-anxiety-for-dogs/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "1a027dbbbc890819"
     },
     {
@@ -15809,7 +15801,7 @@
         "/cooling/keep-dog-cool-in-car/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "56d9d17feca7d411"
     },
     {
@@ -15825,7 +15817,7 @@
         "/gear/best-dog-gps-trackers/",
         "/gear/garmin-dog-tracking-collars/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "d536b11c8d4ca291"
     },
     {
@@ -15841,7 +15833,7 @@
         "/gear/airtag-for-dogs/",
         "/gear/best-dog-gps-trackers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "8eb9de7f10d0a9a7"
     },
     {
@@ -15857,7 +15849,7 @@
         "/cooling/keep-dog-cool-in-car/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "b00f44874a886093"
     },
     {
@@ -15873,7 +15865,7 @@
         "/gear/best-dog-gps-trackers/",
         "/gear/fi-dog-collar-review/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c7042c0863f7c9f0"
     },
     {
@@ -15889,7 +15881,7 @@
         "/comforting/best-anxiety-dog-crates/",
         "/comforting/best-travel-crates-for-road-trips/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "d63b0ac10ecaf77b"
     },
     {
@@ -15904,7 +15896,7 @@
         "/",
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "1296a891b7b240b6"
     },
     {
@@ -15919,7 +15911,7 @@
         "/",
         "/comforting/best-calming-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "17ec979a4cdbc118"
     },
     {
@@ -15934,7 +15926,7 @@
         "/gear/best-dog-gps-trackers/",
         "/gear/garmin-dog-tracking-collars/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "17b22d88fa77ed15"
     },
     {
@@ -15949,7 +15941,7 @@
         "/",
         "/cooling/cooling-mats/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a2193acef6297074"
     },
     {
@@ -15964,7 +15956,7 @@
         "/comforting/best-anxiety-dog-crates/",
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "0ee49b6148afe586"
     },
     {
@@ -15979,7 +15971,7 @@
         "/calming/crate-training-for-dogs/",
         "/comforting/best-puppy-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e4169370277edfb4"
     },
     {
@@ -15994,7 +15986,7 @@
         "/",
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a1673058ab25fe21"
     },
     {
@@ -16009,7 +16001,7 @@
         "/",
         "/cooling/cooling-vests/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f7cb90738fccb60d"
     },
     {
@@ -16023,7 +16015,7 @@
       "pages": [
         "/cooling/cooling-bandanas/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "8b4f16ec18162199"
     },
     {
@@ -16037,7 +16029,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -16051,7 +16043,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -16065,7 +16057,7 @@
       "pages": [
         "/comforting/best-dog-travel-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "87d0d87a0ed6824f"
     },
     {
@@ -16079,7 +16071,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -16093,7 +16085,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16107,7 +16099,7 @@
       "pages": [
         "/comforting/best-chew-resistant-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "84cb1844e395c849"
     },
     {
@@ -16121,7 +16113,7 @@
       "pages": [
         "/cooling/freezable-dog-toys/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "7c5c515edbe91c58"
     },
     {
@@ -16135,7 +16127,7 @@
       "pages": [
         "/comforting/best-anxiety-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "619438d14d9bedc9"
     },
     {
@@ -16149,7 +16141,7 @@
       "pages": [
         "/comforting/best-travel-crates-for-road-trips/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2a5ed36a44d1469f"
     },
     {
@@ -16163,7 +16155,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -16180,7 +16172,7 @@
         "/calming/car-anxiety-for-dogs/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "1669f6aff1a8a9d6"
     },
     {
@@ -16196,7 +16188,7 @@
         "/calming/car-anxiety-for-dogs/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "750f64cba7edfea2"
     },
     {
@@ -16212,7 +16204,7 @@
         "/calming/best-lick-mats-for-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "d8c534d4670c5791"
     },
     {
@@ -16228,7 +16220,7 @@
         "/cooling/keep-dog-cool-in-car/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "b00f44874a886093"
     },
     {
@@ -16243,7 +16235,7 @@
         "/safety/best-flea-and-tick-products-for-dogs/",
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "51066096a7a340b8"
     },
     {
@@ -16258,7 +16250,7 @@
         "/cooling/car-cooling-for-dogs/",
         "/cooling/keep-dog-cool-in-car/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e906cbde517782cb"
     },
     {
@@ -16273,7 +16265,7 @@
         "/gear/best-dog-gps-trackers/",
         "/gear/garmin-dog-tracking-collars/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "17b22d88fa77ed15"
     },
     {
@@ -16288,7 +16280,7 @@
         "/comforting/best-chew-resistant-dog-beds/",
         "/cooling/cooling-mats/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "7c3b380cf0aba86f"
     },
     {
@@ -16303,7 +16295,7 @@
         "/calming/best-calming-products-for-anxious-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f8b112ec138603a7"
     },
     {
@@ -16318,7 +16310,7 @@
         "/comforting/best-dog-travel-beds/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f71dbad826f1aa7c"
     },
     {
@@ -16333,7 +16325,7 @@
         "/calming/best-calming-products-for-anxious-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f8b112ec138603a7"
     },
     {
@@ -16348,7 +16340,7 @@
         "/safety/dog-bath-tools/",
         "/safety/natural-flea-and-tick-prevention-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c63546a69f3d80ca"
     },
     {
@@ -16363,7 +16355,7 @@
         "/calming/best-calming-products-for-anxious-dogs/",
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "eacfadfb516746ed"
     },
     {
@@ -16377,7 +16369,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16391,7 +16383,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16405,7 +16397,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16419,7 +16411,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16433,7 +16425,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16447,7 +16439,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16461,7 +16453,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -16475,7 +16467,7 @@
       "pages": [
         "/comforting/best-airline-crates-for-flying-with-your-dog/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "cf7a7e6cafb1d158"
     },
     {
@@ -16489,7 +16481,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -16503,7 +16495,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -16517,7 +16509,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -16531,7 +16523,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -16545,7 +16537,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16559,7 +16551,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16573,7 +16565,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16587,7 +16579,7 @@
       "pages": [
         "/cooling/cooling-mats/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "8f27f6a5bc6ee022"
     },
     {
@@ -16601,7 +16593,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -16615,7 +16607,7 @@
       "pages": [
         "/calming/best-calming-products-for-anxious-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "9f7c4c6f17d234b1"
     },
     {
@@ -16629,7 +16621,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -16643,7 +16635,7 @@
       "pages": [
         "/calming/best-thundershirt-alternatives/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a0137281f83450b0"
     },
     {
@@ -16657,7 +16649,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -16671,7 +16663,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -16685,7 +16677,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -16699,7 +16691,7 @@
       "pages": [
         "/comforting/best-dog-travel-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "87d0d87a0ed6824f"
     },
     {
@@ -16713,7 +16705,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16727,7 +16719,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -16741,7 +16733,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -16755,7 +16747,7 @@
       "pages": [
         "/cooling/cooling-vests/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4de97e11f2995aa0"
     },
     {
@@ -16769,7 +16761,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16783,7 +16775,7 @@
       "pages": [
         "/comforting/best-calming-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "631de4f40912a4d6"
     },
     {
@@ -16797,7 +16789,7 @@
       "pages": [
         "/calming/best-thundershirt-alternatives/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a0137281f83450b0"
     },
     {
@@ -16811,7 +16803,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -16825,7 +16817,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -16839,7 +16831,7 @@
       "pages": [
         "/comforting/best-calming-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "631de4f40912a4d6"
     },
     {
@@ -16853,7 +16845,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -16867,7 +16859,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16881,7 +16873,7 @@
       "pages": [
         "/comforting/best-dog-travel-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "87d0d87a0ed6824f"
     },
     {
@@ -16895,7 +16887,7 @@
       "pages": [
         "/comforting/best-travel-crates-for-road-trips/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2a5ed36a44d1469f"
     },
     {
@@ -16909,7 +16901,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -16923,7 +16915,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16937,7 +16929,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -16951,7 +16943,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -16965,7 +16957,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -16979,7 +16971,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -16993,7 +16985,7 @@
       "pages": [
         "/calming/best-thundershirt-alternatives/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a0137281f83450b0"
     },
     {
@@ -17007,7 +16999,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17021,7 +17013,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17035,7 +17027,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17049,7 +17041,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17063,7 +17055,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17077,7 +17069,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17091,7 +17083,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17105,7 +17097,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -17119,7 +17111,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17133,7 +17125,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -17147,7 +17139,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17161,7 +17153,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17175,7 +17167,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17189,7 +17181,7 @@
       "pages": [
         "/comforting/best-travel-crates-for-road-trips/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2a5ed36a44d1469f"
     },
     {
@@ -17203,7 +17195,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17217,7 +17209,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -17231,7 +17223,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -17245,7 +17237,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -17259,7 +17251,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -17273,7 +17265,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -17287,7 +17279,7 @@
       "pages": [
         "/gear/best-dog-gps-trackers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f556b91e868cc54f"
     },
     {
@@ -17301,7 +17293,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17315,7 +17307,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17329,7 +17321,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17343,7 +17335,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17357,7 +17349,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17371,7 +17363,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17385,7 +17377,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17399,7 +17391,7 @@
       "pages": [
         "/comforting/best-dog-travel-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "87d0d87a0ed6824f"
     },
     {
@@ -17413,7 +17405,7 @@
       "pages": [
         "/comforting/best-chew-resistant-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "84cb1844e395c849"
     },
     {
@@ -17427,7 +17419,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17441,7 +17433,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -17455,7 +17447,7 @@
       "pages": [
         "/gear/best-dog-gps-trackers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f556b91e868cc54f"
     },
     {
@@ -17469,7 +17461,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17483,7 +17475,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17497,7 +17489,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17511,7 +17503,7 @@
       "pages": [
         "/gear/best-dog-gps-trackers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f556b91e868cc54f"
     },
     {
@@ -17525,7 +17517,7 @@
       "pages": [
         "/calming/best-thundershirt-alternatives/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a0137281f83450b0"
     },
     {
@@ -17539,7 +17531,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17553,7 +17545,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -17567,7 +17559,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17581,7 +17573,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -17595,7 +17587,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17609,7 +17601,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17623,7 +17615,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -17637,7 +17629,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -17651,7 +17643,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -17665,7 +17657,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17679,7 +17671,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -17693,7 +17685,7 @@
       "pages": [
         "/comforting/best-puppy-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ae4d6dee39422c81"
     },
     {
@@ -17707,7 +17699,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -17721,7 +17713,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -17735,7 +17727,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -17749,7 +17741,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -17763,7 +17755,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -17777,7 +17769,7 @@
       "pages": [
         "/comforting/best-chew-resistant-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "84cb1844e395c849"
     },
     {
@@ -17791,7 +17783,7 @@
       "pages": [
         "/cooling/cooling-mats/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "8f27f6a5bc6ee022"
     },
     {
@@ -17805,7 +17797,7 @@
       "pages": [
         "/comforting/best-dog-travel-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "87d0d87a0ed6824f"
     },
     {
@@ -17819,7 +17811,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -17833,7 +17825,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17847,7 +17839,7 @@
       "pages": [
         "/cooling/cooling-vests/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "4de97e11f2995aa0"
     },
     {
@@ -17861,7 +17853,7 @@
       "pages": [
         "/comforting/best-dog-travel-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "87d0d87a0ed6824f"
     },
     {
@@ -17875,7 +17867,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -17889,7 +17881,7 @@
       "pages": [
         "/cooling/cooling-bandanas/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "8b4f16ec18162199"
     },
     {
@@ -17903,7 +17895,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17917,7 +17909,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17931,7 +17923,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -17945,7 +17937,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -17959,7 +17951,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -17973,7 +17965,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -17987,7 +17979,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18001,7 +17993,7 @@
       "pages": [
         "/comforting/best-travel-crates-for-road-trips/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2a5ed36a44d1469f"
     },
     {
@@ -18015,7 +18007,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18029,7 +18021,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18043,7 +18035,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -18057,7 +18049,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18071,7 +18063,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18085,7 +18077,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18099,7 +18091,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -18113,7 +18105,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -18127,7 +18119,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18141,7 +18133,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -18155,7 +18147,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -18169,7 +18161,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -18183,7 +18175,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18197,7 +18189,7 @@
       "pages": [
         "/comforting/best-puppy-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ae4d6dee39422c81"
     },
     {
@@ -18211,7 +18203,7 @@
       "pages": [
         "/comforting/best-puppy-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ae4d6dee39422c81"
     },
     {
@@ -18225,7 +18217,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -18239,7 +18231,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -18253,7 +18245,7 @@
       "pages": [
         "/calming/best-thundershirt-alternatives/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a0137281f83450b0"
     },
     {
@@ -18267,7 +18259,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18281,7 +18273,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18295,7 +18287,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18309,7 +18301,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18323,7 +18315,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18337,7 +18329,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18351,7 +18343,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -18365,7 +18357,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -18379,7 +18371,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18393,7 +18385,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -18407,7 +18399,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -18421,7 +18413,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -18435,7 +18427,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -18449,7 +18441,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18463,7 +18455,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -18477,7 +18469,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -18491,7 +18483,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18505,7 +18497,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18519,7 +18511,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -18533,7 +18525,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18547,7 +18539,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -18561,7 +18553,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -18575,7 +18567,7 @@
       "pages": [
         "/comforting/best-calming-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "631de4f40912a4d6"
     },
     {
@@ -18589,7 +18581,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -18603,7 +18595,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18617,7 +18609,7 @@
       "pages": [
         "/comforting/best-dog-travel-bags-for-flying/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "e97453010f879973"
     },
     {
@@ -18631,7 +18623,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18645,7 +18637,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -18659,7 +18651,7 @@
       "pages": [
         "/comforting/best-puppy-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ae4d6dee39422c81"
     },
     {
@@ -18673,7 +18665,7 @@
       "pages": [
         "/comforting/best-airline-crates-for-flying-with-your-dog/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "cf7a7e6cafb1d158"
     },
     {
@@ -18687,7 +18679,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18701,7 +18693,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -18715,7 +18707,7 @@
       "pages": [
         "/cooling/freezable-dog-toys/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "7c5c515edbe91c58"
     },
     {
@@ -18729,7 +18721,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18743,7 +18735,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18757,7 +18749,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18771,7 +18763,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18785,7 +18777,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18799,7 +18791,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -18813,7 +18805,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -18827,7 +18819,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -18841,7 +18833,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18855,7 +18847,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -18869,7 +18861,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -18883,7 +18875,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -18897,7 +18889,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -18911,7 +18903,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18925,7 +18917,7 @@
       "pages": [
         "/comforting/best-furniture-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "fc2c170137930c08"
     },
     {
@@ -18939,7 +18931,7 @@
       "pages": [
         "/comforting/best-airline-approved-dog-carriers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "ffb1a04621b5afde"
     },
     {
@@ -18953,7 +18945,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18967,7 +18959,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -18981,7 +18973,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -18995,7 +18987,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -19009,7 +19001,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19023,7 +19015,7 @@
       "pages": [
         "/comforting/best-airline-crates-for-flying-with-your-dog/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "cf7a7e6cafb1d158"
     },
     {
@@ -19037,7 +19029,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -19051,7 +19043,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -19065,7 +19057,7 @@
       "pages": [
         "/gear/fi-dog-collar-review/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "bb56d836b2838fb7"
     },
     {
@@ -19079,7 +19071,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19093,7 +19085,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19107,7 +19099,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -19121,7 +19113,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19135,7 +19127,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19149,7 +19141,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -19163,7 +19155,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19177,7 +19169,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19191,7 +19183,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19205,7 +19197,7 @@
       "pages": [
         "/gear/best-dog-gps-trackers/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f556b91e868cc54f"
     },
     {
@@ -19219,7 +19211,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -19233,7 +19225,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19247,7 +19239,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19261,7 +19253,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19275,7 +19267,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -19289,7 +19281,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -19303,7 +19295,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19317,7 +19309,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19331,7 +19323,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19345,7 +19337,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19359,7 +19351,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19373,7 +19365,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19387,7 +19379,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -19401,7 +19393,7 @@
       "pages": [
         "/cooling/dog-travel-hydration/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "a87b9e68ceeb5de7"
     },
     {
@@ -19415,7 +19407,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19429,7 +19421,7 @@
       "pages": [
         "/comforting/best-chew-resistant-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "84cb1844e395c849"
     },
     {
@@ -19443,7 +19435,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19457,7 +19449,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -19471,7 +19463,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -19485,7 +19477,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19499,7 +19491,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19513,7 +19505,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19527,7 +19519,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19541,7 +19533,7 @@
       "pages": [
         "/gear/dog-snake-bite-emergency-kit/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "155bf404126d4830"
     },
     {
@@ -19555,7 +19547,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19569,7 +19561,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -19583,7 +19575,7 @@
       "pages": [
         "/calming/best-lick-mats-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "20e632e71b39f171"
     },
     {
@@ -19597,7 +19589,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19611,7 +19603,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19625,7 +19617,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -19639,7 +19631,7 @@
       "pages": [
         "/safety/dog-bath-tools/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "6cb39d53f0a64cf5"
     },
     {
@@ -19653,7 +19645,7 @@
       "pages": [
         "/comforting/best-heavy-duty-dog-crates/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "520f953038729704"
     },
     {
@@ -19667,7 +19659,7 @@
       "pages": [
         "/comforting/best-dog-travel-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "87d0d87a0ed6824f"
     },
     {
@@ -19681,7 +19673,7 @@
       "pages": [
         "/safety/best-flea-and-tick-products-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2eda90f4cbba83c4"
     },
     {
@@ -19695,7 +19687,7 @@
       "pages": [
         "/comforting/best-travel-crates-for-road-trips/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "2a5ed36a44d1469f"
     },
     {
@@ -19709,7 +19701,7 @@
       "pages": [
         "/comforting/best-orthopedic-dog-beds/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "c5a0936c5a971ad0"
     },
     {
@@ -19721,7 +19713,7 @@
       "productId": "kindtail-collapsible-crate",
       "name": "KindTail Collapsible Dog Crate",
       "pages": [],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "34211567344677fd"
     },
     {
@@ -19733,22 +19725,11 @@
       "productId": "midwest-icrate",
       "name": "MidWest iCrate Dog Crate",
       "pages": [],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "34211567344677fd"
     }
   ],
   "queue": [
-    {
-      "id": "setup-chewy",
-      "productId": "integration-chewy",
-      "name": "chewy integration",
-      "priority": 1,
-      "evidence": "Impact-reported availability, not guaranteed storefront stock.",
-      "action": "Repair the integration using sanitized logs and fixture tests; do not mark products unavailable.",
-      "at": "2026-11-28T23:51:58.950Z",
-      "pages": [],
-      "fingerprint": "9c7b52b8de5d0db1"
-    },
     {
       "id": "mapping-thundershirt-classic-https---chewy-sjv-io-aNAy2R",
       "priority": 3,
@@ -19764,7 +19745,7 @@
         "/calming/car-anxiety-for-dogs/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "f12ee8520401cad6"
     },
     {
@@ -19780,7 +19761,7 @@
         "/calming/car-anxiety-for-dogs/",
         "/travel/dog-road-trip-gear/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "d573a57f71c405e4"
     },
     {
@@ -19796,7 +19777,7 @@
         "/calming/best-lick-mats-for-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "1b42c9d4352101e4"
     },
     {
@@ -19811,7 +19792,22 @@
         "/calming/best-calming-products-for-anxious-dogs/",
         "/calming/car-anxiety-for-dogs/"
       ],
-      "at": "2026-11-28T23:51:58.950Z",
+      "at": "2026-11-28T23:57:54.417Z",
+      "fingerprint": "59e3957c69732437"
+    },
+    {
+      "id": "mapping-pet-honesty-hemp-calming-chews-https---chewy-sjv-io-0GjbjJ",
+      "priority": 3,
+      "evidence": "No unique Impact item ID maps from existing cache to the canonical Chewy destination.",
+      "action": "Resolve the catalog-item mapping manually; do not substitute the Chewy /dp/ number.",
+      "listing": "chewy:https://chewy.sjv.io/0GjbjJ",
+      "productId": "pet-honesty-hemp-calming-chews",
+      "name": "Pet Honesty Hemp Calming Chews",
+      "pages": [
+        "/calming/best-calming-products-for-anxious-dogs/",
+        "/calming/car-anxiety-for-dogs/"
+      ],
+      "at": "2026-11-28T23:57:54.417Z",
       "fingerprint": "59e3957c69732437"
     }
   ],
@@ -19832,10 +19828,10 @@
       "checked": 1,
       "skipped": 15,
       "unknown": 86,
-      "failed": 1,
+      "failed": 0,
       "budgetLimited": 0,
       "unconfigured": 0,
-      "status": "integration failure",
+      "status": "partial",
       "detail": "Impact-reported availability, not guaranteed storefront stock."
     },
     "aorkuler": {
@@ -19852,7 +19848,7 @@
   },
   "integrationStatus": {
     "amazon": "offline",
-    "chewy": "integration failure",
+    "chewy": "partial",
     "aorkuler": "offline"
   },
   "requestAccounting": [
@@ -19879,6 +19875,14 @@
       "reserved": 3,
       "used": 3,
       "at": "2026-11-28T23:51:58.950Z"
+    },
+    {
+      "week": "2026-W48",
+      "integration": "impact",
+      "run": "46204045590-1",
+      "reserved": 3,
+      "used": 3,
+      "at": "2026-11-28T23:57:54.417Z"
     }
   ],
   "errors": []
