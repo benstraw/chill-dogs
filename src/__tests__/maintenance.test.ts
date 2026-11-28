@@ -141,8 +141,9 @@ describe('merchant observations', () => {
       return json(path.endsWith('/Campaigns/32975') ? { CampaignId: '32975', CampaignName: 'Chewy' } : path.endsWith('/TrackingLink') ? { TrackingLink: 'https://chewy.sjv.io/c/7067825/3054490/32975' } : chewyPayload());
     });
     const state = emptyState(); const b = broker(state, 'impact', fetcher);
-    const c = await checkChewy([{ ...chewy, itemEndpoint: 'Item' }], state, b, env, at, true, async () => {});
-    expect(c.status).toBe('checked'); expect(c.checked).toBe(1); expect(b.ledger.used).toBe(3);
+    const shortLink = { ...chewy, key: 'chewy:short-link', url: 'https://chewy.sjv.io/example', itemId: undefined };
+    const c = await checkChewy([{ ...chewy, itemEndpoint: 'Item' }, shortLink], state, b, env, at, true, async () => {});
+    expect(c.status).toBe('partial'); expect(c.failed).toBe(0); expect(c.unknown).toBe(1); expect(c.checked).toBe(1); expect(b.ledger.used).toBe(3);
     expect(String(fetcher.mock.calls[2][0])).toContain('/Item/product_24727_306301');
   });
   it.each(['auth', 'wrong-program', 'wrong-partner', 'wrong-ad', 'schema'])('reports Chewy verification failure: %s', async (failure) => {
