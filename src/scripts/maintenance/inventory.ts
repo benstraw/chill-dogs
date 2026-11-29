@@ -190,7 +190,7 @@ export function addReviewFindings(report: Report, state: State): void {
       const listing = report.listings.find((l) => l.key === key)!;
       const observations = state.observations.filter((o) => o.listing === key).sort((a, b) => b.at.localeCompare(a.at));
       const last = observations.find((o) => o.identityVerified && o.title);
-      if (listing.merchant === 'chewy' && !listing.itemId) add(`mapping-${product.id}-${listing.id.replace(/\W/g, '-')}`, 3, 'No unique Impact item ID maps from existing cache to the canonical Chewy destination.', 'Resolve the catalog-item mapping manually; do not substitute the Chewy /dp/ number.', key);
+      if (listing.merchant === 'chewy' && !listing.itemId) add(`mapping-${product.id}-${listing.id.replace(/\W/g, '-')}`, 3, 'No unique Impact item ID maps from existing cache to the canonical Chewy destination.', 'Find this exact product in the Impact Chewy catalog, verify its destination, and save the verified record in the Chewy cache for availability checks. Use the Impact item ID, not the Chewy /dp/ number.', key);
       const problem = listingProblem(state, key);
       if (problem) {
         const lastPositive = observations.find((o) => o.verdict === 'available' && o.at <= problem.at);

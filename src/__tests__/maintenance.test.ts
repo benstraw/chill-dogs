@@ -228,6 +228,7 @@ describe('inventory, rotation, and human review', () => {
   it('records routine checks, preserves checked tasks and human notes', () => {
     const state = emptyState(), first = report([finding()]); reconcile(first, state);
     const body = renderIssue(first, state, 'Human notes: keep this.', 'https://example.test/report');
+    expect(body).toContain('Pages: [/article/](https://www.chill-dogs.com/article/)');
     const next = report([finding()]);
     const edited = body.replace('- [ ]', '- [x]').replace('<!-- product-maintenance:end -->', 'Ben: compare the replacement model.\n<!-- product-maintenance:end -->');
     reconcile(next, state, edited);
@@ -254,6 +255,7 @@ describe('inventory, rotation, and human review', () => {
     s.observations.push(amazonObservation(amazonPayload(), listing(), at, 'serpapi'));
     const html = renderHtml(r, s); expect(html).toContain('&lt;script&gt;'); expect(html).toContain('Cache: not recorded'); expect(html).toContain(`Provider check: ${at}`); expect(html).toContain('Human review');
     expect(html).toContain('href="https://www.chill-dogs.com/article/"'); expect(html).toContain(`href="${listing().url}"`);
+    expect(html).toContain('Pages: <a href="https://www.chill-dogs.com/article/"');
   });
 });
 
