@@ -1,4 +1,5 @@
 ---
+import ProductTitleRow from '@components/modules/primitives/ProductTitleRow.astro';
 /**
  * Product detail page — `/shop/<product-id>/`.
  *
@@ -154,7 +155,7 @@ const productSchema = {
 
       <div class="detail-body">
         <span class={`pillar-badge pillar-badge--${product.pillar}`}>{pillar}</span>
-        <h1>{product.name}</h1>
+        <ProductTitleRow product={product} variant="wide"><h1>{product.name}</h1></ProductTitleRow>
         <p class="detail-category">{category}</p>
 
         {product.bullets.length > 0 && <ProductBulletList bullets={[...product.bullets]} />}

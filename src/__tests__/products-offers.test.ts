@@ -9,9 +9,27 @@ import { productCatalogItems, type ProductCatalogItem } from '../data/product-ca
 import { buildProductPageMap } from '../data/product-page-map';
 import { getAmazonOfferEntries, getOffers, getPrimaryOffer, getRequiredPrimaryOffer } from '../data/products/offers';
 import { ROUTES } from '../data/routes';
+import { RHYS_APPROVED_PRODUCT_IDS, RHYS_APPROVED_REVIEWS, rhysApprovedProductId } from '../data/products/rhys-approved';
 import type { AffiliateOffer, ProviderMetadata } from '../data/products/types';
 
 describe('multi-merchant product offers', () => {
+  it('resolves the approved collection against real products and canonical aliases', () => {
+    expect(new Set(RHYS_APPROVED_PRODUCT_IDS).size).toBe(7);
+    for (const id of RHYS_APPROVED_PRODUCT_IDS) {
+      const product = productCatalogItems.find((p) => p.id === id);
+      expect(product, id).toBeDefined();
+      expect(getOffers(product!)).not.toHaveLength(0);
+      expect(rhysApprovedProductId(product!)).toBe(id);
+    }
+    expect(rhysApprovedProductId('ohmo-spill-proof-bowl')).toBe('ohmo-spill-proof-dog-bowl');
+    expect(rhysApprovedProductId({ id: 'second-card', shopPageId: 'ohmo-spill-proof-dog-bowl' })).toBe('ohmo-spill-proof-dog-bowl');
+    for (const id of ['thundershirt-classic', 'greenies-calming-chews', 'lukito-licking-mat', 'k9-ballistics-armored-crate-bed', 'k9-ballistics-ripstop-oval-bolster-bed', 'missing-product']) {
+      expect(rhysApprovedProductId(id)).toBeUndefined();
+    }
+    expect(RHYS_APPROVED_REVIEWS[ROUTES.fiCollarReview]).toBe('fi-series-3-plus');
+    expect(RHYS_APPROVED_REVIEWS[ROUTES.aorkulerReview]).toBe('aorkuler-pet-tracker');
+    expect(RHYS_APPROVED_REVIEWS[ROUTES.roadTrip]).toBeUndefined();
+  });
   it('gives every catalog product at least one offer', () => {
     for (const product of productCatalogItems) {
       expect(getOffers(product), `${product.id} has no offers`).not.toHaveLength(0);

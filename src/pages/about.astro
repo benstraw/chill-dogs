@@ -1,4 +1,6 @@
 ---
+import RhysApprovedBadge from '@components/modules/primitives/RhysApprovedBadge.astro';
+import { ROUTES } from '@data/routes';
 import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
@@ -65,6 +67,19 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         <li>Blankets</li>
         <li>Plush toys</li>
       </ul>
+
+      <section aria-labelledby="rhys-approved">
+        <h2 id="rhys-approved">What does Rhys Approved mean?</h2>
+        <RhysApprovedBadge variant="wide" />
+        <p>
+          Rhys is our dog and the companion behind Chill-Dogs. Rhys Approved marks
+          products we’ve used with him and recommend from that experience, from
+          everyday gear to the things we bring on road trips.
+        </p>
+        <p>
+          <a href={ROUTES.rhysApproved}>Browse all Rhys Approved products →</a>
+        </p>
+      </section>
 
       <h2 id="how-we-choose">How We Choose Products</h2>
       <p>

@@ -1,4 +1,6 @@
 ---
+import { RHYS_APPROVED_REVIEWS } from '@data/products/rhys-approved';
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
 import Disclosure from '@components/modules/Disclosure.astro';
 import CalmingDisclaimer from '@components/modules/CalmingDisclaimer.astro';
 import type { CollectorBodyConfig } from '@data/collector-bodies';
@@ -35,10 +37,14 @@ const { config } = Astro.props;
     <h2 class="section-heading">{section.heading}</h2>
     {section.intro && <p class="section-intro">{section.intro}</p>}
     <div class="cards-grid">
-      {section.cards.map((card) => (
-        <a
-          href={card.href}
-          class:list={[
+      {section.cards.map((card) => {
+        const reviewId = RHYS_APPROVED_REVIEWS[card.href];
+        const CardTag = reviewId ? 'div' : 'a';
+        return (
+        <CardTag
+          data-review-product={reviewId}
+          href={reviewId ? undefined : card.href}
+          class:list={[reviewId && 'review-preview-card',
             'cat-card',
             {
               'cat-card--guide': card.cardType === 'article',
@@ -57,14 +63,14 @@ const { config } = Astro.props;
               <img src={card.image} alt="" loading="lazy" />
             </span>
           )}
-          <span class="cat-card-body">
+          <div class="cat-card-body">
             {card.badgeLabel && <span class="cat-card-badge">{card.badgeLabel}</span>}
-            <h3>{card.title}</h3>
+            {reviewId ? <ProductTitleRow product={reviewId}><h3><a class="review-preview-link" href={card.href} data-track="collector_to_converter_click" data-from-page={config.fromPage} data-to-page={card.dataToPage} data-category={card.dataCategory} data-card-type={card.cardType} data-link-position="section">{card.title}</a></h3></ProductTitleRow> : <h3>{card.title}</h3>}
             <p>{card.description}</p>
             <span class="cat-card-link">{card.linkLabel}</span>
-          </span>
-        </a>
-      ))}
+          </div>
+        </CardTag>
+      ); })}
     </div>
   </section>
 ))}

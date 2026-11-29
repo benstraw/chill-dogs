@@ -63,7 +63,20 @@ site_system:
     primary: "Amazon affiliate revenue (qualified outbound clicks to purchases)"
     secondary: "collector_to_converter_click rate"
 
+  rhys_approved:
+    registry: "src/data/products/rhys-approved.ts"
+    meaning: "Products used with Rhys and recommended from that experience; product recommendations need not match an exact version."
+    rendering: "Shared ProductTitleRow and RhysApprovedBadge primitives; patch beside card titles, wide beside product-detail titles and review headings. Badges link to /rhys-approved/, or /about/#rhys-approved when already on the collection."
+    identity: "Canonical product IDs with shopPageId aliases; independent of merchants, availability, and documented handsOn testing details."
+    previews: "Only dedicated Fi and Aorkuler review previews inherit approval, never an entire mixed-product guide. Primary preview links remain clickable behind a separate badge link."
+
   page_inventory:
+    - name: "Rhys Approved Products"
+      routes: ["/rhys-approved/"]
+      type: "converter"
+      target_action: "Browse the approved collection and click its canonical merchant offers"
+      metric: "affiliate_outbound_click + amazon_outbound_click"
+      notes: "Seven canonical products in editorial registry order. Shared card primitives, product-detail and dedicated review links, affiliate disclosure, and About explanation. No unrelated product recommendations. About explains approval at /about/#rhys-approved."
     - name: "Home"
       routes: ["/"]
       type: "attractor"
@@ -593,6 +606,7 @@ site_system:
       - "/calming/"
       - "/comforting/"
       - "/gear/"
+      - "/rhys-approved/"
       - "/about/"
     pillar_theme_contract:
       source: "src/data/pillar-themes.ts"

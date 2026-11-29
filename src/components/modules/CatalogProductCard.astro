@@ -1,0 +1,33 @@
+---
+import type { ProductCatalogItem } from '@data/product-catalog';
+import { RHYS_APPROVED_REVIEWS } from '@data/products/rhys-approved';
+import { shopProductRoute } from '@data/routes';
+import ProductCardShell from './primitives/ProductCardShell.astro';
+import ProductImageFrame from './primitives/ProductImageFrame.astro';
+import ProductBulletList from './primitives/ProductBulletList.astro';
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
+import AffiliateOfferStack from './primitives/AffiliateOfferStack.astro';
+
+interface Props { product: ProductCatalogItem; pageSlug: string; position: number; }
+const { product, pageSlug, position } = Astro.props;
+const review = Object.entries(RHYS_APPROVED_REVIEWS).find(([, id]) => id === product.id)?.[0];
+---
+
+<div data-collection-product={product.id}>
+  <ProductCardShell fill id={product.id}>
+    <ProductImageFrame slot="image" image={product.image} />
+    <ProductTitleRow product={product}>
+      <h2 class="catalog-name"><a href={shopProductRoute(product.id)}>{product.name}</a></h2>
+    </ProductTitleRow>
+    <ProductBulletList bullets={product.bullets} />
+    {review && <a class="catalog-review" href={review} data-track="collector_to_converter_click" data-from-page={pageSlug} data-to-page={review} data-link-position="approved-product-review">Read our review →</a>}
+    <AffiliateOfferStack offers={product.offers} product={{ id: product.id, name: product.name, category: product.category }} variantGroup={product.variantGroup} pageSlug={pageSlug} pageType="converter" position={position} tone="pillar" />
+  </ProductCardShell>
+</div>
+
+<style>
+  .catalog-name { margin: 0; font-size: var(--text-lg); line-height: var(--leading-snug); }
+  .catalog-name a { color: var(--color-text); text-decoration: none; }
+  .catalog-name a:hover { text-decoration: underline; }
+  .catalog-review { font-weight: var(--weight-semibold); }
+</style>

@@ -1,4 +1,6 @@
 ---
+import { RHYS_APPROVED_REVIEWS } from '@data/products/rhys-approved';
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
 import { Image } from 'astro:assets';
 import { ROUTES } from '@data/routes';
 import type { HomepageArticleCard } from '@utils/homepage-articles';
@@ -9,6 +11,8 @@ interface Props {
 }
 
 const { featuredArticle } = Astro.props;
+const reviewId = featuredArticle && RHYS_APPROVED_REVIEWS[featuredArticle.href];
+const FeaturedTag = reviewId ? 'div' : 'a';
 ---
 
 <div class="hp-hero-root" data-hero-root="true">
@@ -76,9 +80,10 @@ const { featuredArticle } = Astro.props;
 
 {featuredArticle && (
   <div class="hp-v6-below">
-    <a
-      href={featuredArticle.href}
-      class="hp-v6-featured"
+    <FeaturedTag
+      data-review-product={reviewId}
+      href={reviewId ? undefined : featuredArticle.href}
+      class:list={["hp-v6-featured", { "review-preview-card": reviewId }]}
       data-home-article="true"
       data-track="collector_to_converter_click"
       data-to-page={featuredArticle.href}
@@ -99,13 +104,13 @@ const { featuredArticle } = Astro.props;
         <span class={`hp-v6-featured-label hp-v6-featured-label--${featuredArticle.color}`}>
           {featuredArticle.label}
         </span>
-        <h2 class="hp-v6-featured-title">{featuredArticle.title}</h2>
+        {reviewId ? <ProductTitleRow product={reviewId}><h2 class="hp-v6-featured-title"><a class="review-preview-link" href={featuredArticle.href} data-home-article="true" data-track="collector_to_converter_click" data-to-page={featuredArticle.href} data-link-position="homepage-hero-featured">{featuredArticle.title}</a></h2></ProductTitleRow> : <h2 class="hp-v6-featured-title">{featuredArticle.title}</h2>}
         <p class="hp-v6-featured-desc">{featuredArticle.description}</p>
         <span class="hp-v6-featured-read">
           Read the latest <span class="hp-v6-featured-arrow" aria-hidden="true">→</span>
         </span>
       </div>
-    </a>
+    </FeaturedTag>
     <a class="hp-v6-viewall" href={ROUTES.articles} data-cta="articles" data-track="hero_click_articles">
       View all articles <span class="hp-v6-viewall-arrow" aria-hidden="true">→</span>
     </a>

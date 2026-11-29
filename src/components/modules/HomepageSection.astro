@@ -1,4 +1,6 @@
 ---
+import { RHYS_APPROVED_REVIEWS } from '@data/products/rhys-approved';
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
 import { pillarThemes, pillarThemeStyle, type PillarThemeKey } from '@data/pillar-themes';
 import type { ProductCatalogItem } from '@data/product-catalog';
 import type { HomepageArticleCard, HomepageArticleColor, HomepageConverterCard } from '@utils/homepage-articles';
@@ -64,10 +66,14 @@ const sectionConverters = converters.slice(0, converterLimit);
 
   {sectionArticles.length > 0 && (
     <div class="home-section-articles">
-      {sectionArticles.map((article) => (
-        <a
-          href={article.href}
-          class="article-card"
+      {sectionArticles.map((article) => {
+        const reviewId = RHYS_APPROVED_REVIEWS[article.href];
+        const CardTag = reviewId ? 'div' : 'a';
+        return (
+        <CardTag
+          data-review-product={reviewId}
+          href={reviewId ? undefined : article.href}
+          class:list={["article-card", { "review-preview-card": reviewId }]}
           data-home-article="true"
           data-track="collector_to_converter_click"
           data-to-page={article.href}
@@ -85,12 +91,12 @@ const sectionConverters = converters.slice(0, converterLimit);
           </div>
           <div class="article-body">
             <span class={`article-label article-label--${article.color}`}>{article.label}</span>
-            <h3 class="article-title">{article.title}</h3>
+            {reviewId ? <ProductTitleRow product={reviewId}><h3 class="article-title"><a class="review-preview-link" href={article.href} data-home-article="true" data-track="collector_to_converter_click" data-to-page={article.href} data-link-position={`homepage-${theme}-articles`}>{article.title}</a></h3></ProductTitleRow> : <h3 class="article-title">{article.title}</h3>}
             <p class="article-desc">{article.description}</p>
             <span class="article-read">Read →</span>
           </div>
-        </a>
-      ))}
+        </CardTag>
+      ); })}
     </div>
   )}
 
@@ -98,20 +104,24 @@ const sectionConverters = converters.slice(0, converterLimit);
     {sectionConverters.length > 0 && (
       <div class="home-section-converters">
         <h3 class="home-section-subhead">Compare picks</h3>
-        {sectionConverters.map((converter) => (
-          <a
-            href={converter.href}
-            class={`more-card more-card--${converter.color}`}
+        {sectionConverters.map((converter) => {
+        const reviewId = RHYS_APPROVED_REVIEWS[converter.href];
+        const CardTag = reviewId ? 'div' : 'a';
+        return (
+          <CardTag
+          data-review-product={reviewId}
+            href={reviewId ? undefined : converter.href}
+            class:list={[`more-card more-card--${converter.color}`, { 'review-preview-card': reviewId }]}
             data-home-pick="true"
             data-track="collector_to_converter_click"
             data-to-page={converter.href}
             data-link-position={`homepage-${theme}-converters`}
           >
-            <h4 class="more-title">{converter.title}</h4>
+            {reviewId ? <ProductTitleRow product={reviewId}><h4 class="more-title"><a class="review-preview-link" href={converter.href} data-home-pick="true" data-track="collector_to_converter_click" data-to-page={converter.href} data-link-position={`homepage-${theme}-converters`}>{converter.title}</a></h4></ProductTitleRow> : <h4 class="more-title">{converter.title}</h4>}
             <p class="more-desc">{converter.description}</p>
             <span class="more-cta">See Products <span class="more-arrow" aria-hidden="true">→</span></span>
-          </a>
-        ))}
+          </CardTag>
+        ); })}
       </div>
     )}
 
@@ -122,7 +132,7 @@ const sectionConverters = converters.slice(0, converterLimit);
           {picks.map((pick, index) => (
             <ProductCardShell>
               <ProductImageFrame slot="image" image={pick.image} />
-              <h4 class="pick-name">{pick.name}</h4>
+              <ProductTitleRow product={pick}><h4 class="pick-name">{pick.name}</h4></ProductTitleRow>
               {pick.bullets[0] && <p class="pick-bullet">{pick.bullets[0]}</p>}
               <AffiliateOfferStack
                 offers={pick.offers}

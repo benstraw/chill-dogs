@@ -1,6 +1,7 @@
 export const ROUTES = {
   home: '/',
   about: '/about/',
+  rhysApproved: '/rhys-approved/',
   contact: '/contact/',
   coolingHub: '/cooling/',
   coolingHydration: '/cooling/dog-travel-hydration/',
