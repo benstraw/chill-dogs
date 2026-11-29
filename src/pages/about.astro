@@ -19,9 +19,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         We created Chill-Dogs to make it easier to find reliable cooling, calming and relaxation products without sorting through thousands of options online. We focus on three areas:
       </p>
       <ul>
-        <li>Cooling products for warm days</li>
-        <li>Calming products for high-energy moments</li>
-        <li>Relaxation products that provide everyday comfort and security</li>
+        <li><a href={ROUTES.coolingHub}>Cooling products for warm days</a></li>
+        <li><a href={ROUTES.calmingHub}>Calming products for high-energy moments</a></li>
+        <li><a href={ROUTES.comfortHub}>Relaxation products that provide everyday comfort and security</a></li>
       </ul>
 
       <h2>What We Cover</h2>
@@ -30,10 +30,10 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         Hot weather can be tough on dogs. We highlight products designed to help them stay safe and comfortable, including:
       </p>
       <ul>
-        <li>Cooling mats and elevated beds</li>
-        <li>Lightweight cooling vests and bandanas</li>
+        <li><a href={ROUTES.coolingMats}>Cooling mats and elevated beds</a></li>
+        <li><a href={ROUTES.coolingVests}>Lightweight cooling vests</a> and <a href={ROUTES.coolingBandanas}>bandanas</a></li>
         <li>Water play options</li>
-        <li>Freezable toys and treats</li>
+        <li><a href={ROUTES.coolingToys}>Freezable toys and treats</a></li>
       </ul>
 
       <h3>Calming</h3>
@@ -41,20 +41,20 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         Some situations are stressful for dogs. We curate products that many dog owners use during:
       </p>
       <ul>
-        <li>Thunderstorms</li>
-        <li>Fireworks</li>
-        <li>Bath time</li>
-        <li>Travel</li>
-        <li>Time alone at home</li>
+        <li><a href={`${ROUTES.calmingTop}#anxiety-wraps`}>Thunderstorms</a></li>
+        <li><a href={ROUTES.calmingFireworksChecklist}>Fireworks</a></li>
+        <li><a href={ROUTES.fleaSeasonBathTools}>Bath time</a></li>
+        <li><a href={ROUTES.calmingCar}>Travel</a></li>
+        <li><a href={`${ROUTES.calmingTop}#snuffle-mats`}>Time alone at home</a></li>
       </ul>
       <p>
         This may include:
       </p>
       <ul>
-        <li>Anxiety vests</li>
-        <li>Compression wraps</li>
-        <li>Relaxation-support chews</li>
-        <li>Lickable mats</li>
+        <li><a href={`${ROUTES.calmingTop}#anxiety-wraps`}>Anxiety vests</a></li>
+        <li><a href={ROUTES.calmingAlternatives}>Compression wraps</a></li>
+        <li><a href={`${ROUTES.calmingTop}#calming-treats`}>Relaxation-support chews</a></li>
+        <li><a href={ROUTES.calmingLickMats}>Lickable mats</a></li>
       </ul>
 
       <h3>Relaxing</h3>
@@ -62,8 +62,8 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         All dogs deserve a place they can call their own. We select products that provide a sense of safety and security:
       </p>
       <ul>
-        <li>Crates</li>
-        <li>Dog beds</li>
+        <li><a href={ROUTES.calmingCrateGuide}>Crates</a></li>
+        <li><a href={ROUTES.comfortCalmingBeds}>Dog beds</a></li>
         <li>Blankets</li>
         <li>Plush toys</li>
       </ul>

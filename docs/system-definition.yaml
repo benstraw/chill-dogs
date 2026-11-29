@@ -568,7 +568,7 @@ site_system:
         - "/subscribe/thanks/"
         - "/subscribe/confirmed/"
         - "/shelter-dog-charities/"
-      notes: "/admin/ is the noindex admin landing page and links to the available admin tools. AdminLayout is the shared wrapper for all /admin/ pages and provides a Chill-Dogs logo link back to the admin landing page. /admin/sitemap/ previews the complete build-time sitemap inventory from src/data/sitemap-inventory.ts, which merges static pages with article collection pages and final built share metadata, including post-build OG image rewrites. /admin/products/ is the canonical product inventory review page. Every product in any product data file must flow into this page through src/data/product-catalog.ts; do not hardcode product rows in the admin route. /admin/images/ is the product image curation browser."
+      notes: "About links its existing topic lists to relevant registered guides and product pages; items without a close destination stay plain text. /admin/ is the noindex admin landing page and links to the available admin tools. AdminLayout is the shared wrapper for all /admin/ pages and provides a Chill-Dogs logo link back to the admin landing page. /admin/sitemap/ previews the complete build-time sitemap inventory from src/data/sitemap-inventory.ts, which merges static pages with article collection pages and final built share metadata, including post-build OG image rewrites. /admin/products/ is the canonical product inventory review page. Every product in any product data file must flow into this page through src/data/product-catalog.ts; do not hardcode product rows in the admin route. /admin/images/ is the product image curation browser."
 
   modules:
     workhorse:
