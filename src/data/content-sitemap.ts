@@ -874,6 +874,15 @@ export const staticSitemapSections: SitemapSection[] = [
     description: 'Cross-pillar product browse page — lets visitors discover the full product catalog with pillar, category, and search filtering.',
     pages: [
       createSitemapPage({
+        baseTitle: 'Rhys Approved Products',
+        ogTitle: 'Rhys Approved Products | Gear We Use | Chill-Dogs',
+        description: 'Explore Rhys Approved products: GPS trackers, travel beds, cooling gear, and a water bowl we’ve used with Rhys and recommend from our experience.',
+        href: ROUTES.rhysApproved,
+        pageType: 'converter',
+        topics: ['cooling', 'comfort', 'tracking', 'travel'],
+        pubDate: new Date('2026-11-28'),
+      }),
+      createSitemapPage({
         baseTitle: 'All Dog Products',
         ogTitle: 'Browse All Dog Products — Cooling, Comfort, and Safety',
         description:

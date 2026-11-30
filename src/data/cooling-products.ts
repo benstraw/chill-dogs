@@ -18,7 +18,6 @@ export interface CoolingProduct {
   bullets: string[];
   image?: { src: string; alt: string };
   images?: readonly { src: string; alt: string }[];
-  rhysApproved?: boolean;
   /**
    * Set when this record is a second card for a product that already has a /shop/ page
    * under another id. Cooling pages pick products by category, one category per record,
@@ -82,7 +81,6 @@ export const coolingProducts: CoolingProduct[] = [
       'Pre-assembled and crate-ready — slides through a wire crate door at an angle, no tools needed',
     ],
     image: { src: 'https://m.media-amazon.com/images/I/51U85OKm+1L._SL500_.jpg', alt: 'K9 Ballistics Chew Proof Elevated Cooling Dog Bed' },
-    rhysApproved: true,
   },
   {
     id: 'arf-pets-self-cooling-mat',
@@ -277,7 +275,6 @@ export const coolingProducts: CoolingProduct[] = [
       'Collapses flat for packing but holds its shape fully for drinking',
       '24 oz capacity for medium to large dogs',
     ],
-    rhysApproved: true,
     image: { src: 'https://m.media-amazon.com/images/I/61rhiId91LL._SL500_.jpg', alt: 'OHMO Spill Proof Collapsible Dog Water Bowl' },
   },
   {

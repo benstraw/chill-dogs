@@ -1,4 +1,5 @@
 ---
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
 import ProductCardShell from './primitives/ProductCardShell.astro';
 import ProductImageFrame from './primitives/ProductImageFrame.astro';
 import ProductBulletList from './primitives/ProductBulletList.astro';
@@ -20,7 +21,7 @@ const offers = getOffers(product);
 
 <ProductCardShell>
   <ProductImageFrame slot="image" image={product.image} />
-  <h3 class="rx-card-name">{product.name}</h3>
+  <ProductTitleRow product={product}><h3 class="rx-card-name">{product.name}</h3></ProductTitleRow>
   <ProductBulletList bullets={product.bullets} />
   <AffiliateOfferStack
     offers={offers}

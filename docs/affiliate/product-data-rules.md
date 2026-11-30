@@ -146,6 +146,17 @@ while `fetch:chewy` works fine; check the specific variable rather than assuming
 For Chewy-only products, omit `asin` and `amazonUrl`; add at least one active Chewy offer instead. Product pages and
 schema use the primary merchant offer, while Amazon-only scripts ignore products without Amazon offers.
 
+## Rhys Approved products
+
+The ordered registry in `src/data/products/rhys-approved.ts` is the single approval
+list for public product displays and `/rhys-approved/`. Add a canonical product ID
+only after Ben confirms the product is used with Rhys and recommended. Never infer
+approval from a brand, ASIN, merchant, cache record, or availability response.
+Records that point to a canonical `shopPageId` share its approval. Keep dedicated
+review identities in the registry so their preview cards can carry a badge without
+endorsing mixed-product guides. See [product copy rules](../writing/product-copy-rules.md#rhys-approved)
+for the meaning and its distinction from specific hands-on testing claims.
+
 ## Products sold in several sizes or packs
 
 When one product is several merchant listings — a topical per weight band, a robe per dog size, a spray per scent —

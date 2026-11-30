@@ -1,4 +1,5 @@
 ---
+import ProductTitleRow from '@components/modules/primitives/ProductTitleRow.astro';
 import { ROUTES } from '@data/routes';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/modules/Hero.astro';
@@ -103,7 +104,7 @@ const itemListSchema = {
             <p class="summary-card-why">No cellular service needed. For hiking in the wilderness.</p>
           </div>
           <div class="summary-card">
-            <p class="summary-card-label">Aorkuler kit</p>
+            <ProductTitleRow product="aorkuler-pet-tracker" variant="wide" compact><p class="summary-card-label">Aorkuler kit</p></ProductTitleRow>
             <p class="summary-card-pick">Off-grid. Uses GPS satellites. No cellular service needed.</p>
             <p class="summary-card-why">One $249.99 payment. No app or SIM.</p>
           </div>

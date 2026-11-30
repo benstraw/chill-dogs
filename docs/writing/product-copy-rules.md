@@ -3,7 +3,7 @@ title: Product Copy Rules
 type: canonical
 domain: writing
 status: active
-updated: 2026-08-23
+updated: 2026-11-28
 tags:
   - chill-dogs
   - writing
@@ -64,6 +64,22 @@ the `note` actually covers:
 
 If a product was handled but has no `handsOn` field yet, add the field in the same
 change as the copy. Copy and record ship together, never one without the other.
+
+### Rhys Approved
+
+“Rhys Approved” means products used with Rhys and recommended from that experience.
+The editorial registry in `src/data/products/rhys-approved.ts` controls the badges
+and approved collection. Approval covers the product recommendation without
+requiring an exact version match. It does not add a testing date or license
+specific test claims: those still require the documented `handsOn` evidence above.
+
+Use the shared badge and title-row primitives. The patch appears beside product
+card titles; the wide banner appears on product details and dedicated reviews.
+Both assets preserve transparency and stay out of share-image selection. Badges
+link to the approved collection; on that page they link to the About explanation.
+Canonical aliases inherit approval, while other products from the same brand do
+not. Dedicated review previews use explicit product identities from the registry;
+mixed-product guides and ordinary prose do not receive a blanket endorsement.
 
 ### Do not use "best" as an unsupported superlative fact
 

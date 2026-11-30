@@ -1,4 +1,5 @@
 ---
+import RhysApprovedBadge from '@components/modules/primitives/RhysApprovedBadge.astro';
 import { staticSitemapSections } from '@data/content-sitemap';
 import { ROUTES } from '@data/routes';
 import BaseLayout from '@layouts/BaseLayout.astro';
@@ -127,6 +128,8 @@ const articleSchema = {
     secondaryCta={{ label: 'Off-Grid Alternative (Garmin)', href: ROUTES.garminTracking }}
     pageSlug={pageSlug}
   />
+
+  <div class="fi-approval"><RhysApprovedBadge productId={fiProduct.id} variant="wide" /></div>
 
   <div class="converter-content">
 
@@ -399,6 +402,7 @@ const articleSchema = {
 </BaseLayout>
 
 <style>
+  .fi-approval { display: flex; justify-content: center; padding: var(--space-lg); }
   .converter-content {
     padding-bottom: var(--space-2xl);
   }

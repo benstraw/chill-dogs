@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/modules/Hero.astro';
+import Disclosure from '@components/modules/Disclosure.astro';
+import AffiliateDisclosure from '@components/AffiliateDisclosure.astro';
+import RhysApprovedBadge from '@components/modules/primitives/RhysApprovedBadge.astro';
+import CatalogProductCard from '@components/modules/CatalogProductCard.astro';
+import JsonLd from '@components/JsonLd.astro';
+import { productCatalogItems } from '@data/product-catalog';
+import { RHYS_APPROVED_PRODUCT_IDS } from '@data/products/rhys-approved';
+import { ROUTES, shopProductRoute } from '@data/routes';
+
+// Converter: a curated collection with direct merchant purchase links.
+const products = RHYS_APPROVED_PRODUCT_IDS.map((id) => {
+  const product = productCatalogItems.find((p) => p.id === id);
+  if (!product) throw new Error(`Rhys Approved product missing from catalog: ${id}`);
+  return product;
+});
+const description = 'Explore Rhys Approved products: GPS trackers, travel beds, cooling gear, and a water bowl we’ve used with Rhys and recommend from our experience.';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Rhys Approved Products',
+  numberOfItems: products.length,
+  itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `https://www.chill-dogs.com${shopProductRoute(p.id)}` })),
+};
+---
+
+<BaseLayout title="Rhys Approved Products" ogTitle="Rhys Approved Products | Gear We Use | Chill-Dogs" description={description}>
+  <JsonLd slot="head" schema={schema} />
+  <Hero title="Rhys Approved Products" subtitle="Products we’ve used with Rhys and recommend from that experience." primaryCta={{ label: 'Explore the products', href: `${ROUTES.rhysApproved}#products` }} pageSlug="rhys-approved" />
+  <section class="approved-intro container">
+    <RhysApprovedBadge variant="wide" />
+    <p>Meet Rhys, our dog and travel companion. These are the things we reach for at home and on the road.</p>
+    <a href={`${ROUTES.about}#rhys-approved`}>What does Rhys Approved mean?</a>
+  </section>
+  <section class="approved-products container" id="products" aria-label="Rhys Approved products">
+    <AffiliateDisclosure />
+    <div class="ui-grid ui-grid--3">
+      {products.map((product, i) => <CatalogProductCard product={product} pageSlug="rhys-approved" position={i + 1} />)}
+    </div>
+  </section>
+  <Disclosure providedProduct="Aorkuler supplied the tracker we reviewed at no cost. Our recommendations are our own." />
+</BaseLayout>
+
+<style>
+  .approved-intro { padding-block: var(--space-2xl); text-align: center; max-width: var(--max-width-prose); }
+  .approved-intro p { margin-block: var(--space-md); }
+  .approved-products { padding-bottom: var(--space-3xl); }
+</style>

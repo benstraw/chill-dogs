@@ -1,4 +1,5 @@
 ---
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
 import AffiliateLink from '@components/AffiliateLink.astro';
 import ProductCardShell from './primitives/ProductCardShell.astro';
 import ProductImageFrame from './primitives/ProductImageFrame.astro';
@@ -31,7 +32,7 @@ const offers = getOffers(product);
   <ProductCardShell>
     <ProductImageFrame slot="image" image={product.image} />
     <div class="gear-tracker-card__header">
-      <h3 class="gear-tracker-card__name">{product.name}</h3>
+      <ProductTitleRow product={product}><h3 class="gear-tracker-card__name">{product.name}</h3></ProductTitleRow>
       {showType && <span class="gear-tracker-card__type">{product.type}</span>}
     </div>
     <p class="gear-tracker-card__use">{product.use_case}</p>
