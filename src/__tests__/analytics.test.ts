@@ -2,6 +2,22 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { track, init, shouldCaptureAnalytics } from '../scripts/analytics';
 
+// Node 22.4+ ships its own `localStorage` global, which is undefined unless Node is started
+// with --localstorage-file, and it shadows happy-dom's. Install an in-memory Storage so the
+// suite does not depend on the Node version.
+if (!window.localStorage) {
+  const store = new Map<string, string>();
+  Object.defineProperty(window, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
+      setItem: (k: string, v: string) => void store.set(k, String(v)),
+      removeItem: (k: string) => void store.delete(k),
+      clear: () => store.clear(),
+    },
+  });
+}
+
 // jsdom runs on localhost, where capture is off by default. The suite opts in through
 // the same escape hatch a developer would use, which keeps it exercised.
 function optIn() {
