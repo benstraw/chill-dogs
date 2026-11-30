@@ -1,4 +1,5 @@
 ---
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
 import AffiliateOfferStack from './primitives/AffiliateOfferStack.astro';
 import ProductBulletList from './primitives/ProductBulletList.astro';
 import ProductCardShell from './primitives/ProductCardShell.astro';
@@ -35,7 +36,7 @@ const metadata = [
   <p class:list={['ft-card__badge', isNatural && 'ft-card__badge--natural']}>
     {isNatural && <span class="sr-only">Natural product: </span>}{product.badge}
   </p>
-  <h3 class="ft-card__name">{product.name}</h3>
+  <ProductTitleRow product={product}><h3 class="ft-card__name">{product.name}</h3></ProductTitleRow>
   {product.bestFor && <p class="ft-card__best-for">{product.bestFor}</p>}
 
   {metadata.length > 0 && (

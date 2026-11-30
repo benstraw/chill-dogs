@@ -15,7 +15,8 @@ import { describe, expect, it } from 'vitest';
 
 import { pillarThemes } from '../../data/pillar-themes';
 import { merchants } from '../../data/products/merchants';
-import { MIDDLEWARE_ONLY_ROUTES } from '../../data/routes';
+import { MIDDLEWARE_ONLY_ROUTES, ROUTES } from '../../data/routes';
+import { RHYS_APPROVED_PRODUCT_IDS, RHYS_APPROVED_REVIEWS, rhysApprovedProductId } from '../../data/products/rhys-approved';
 import { getArticleSitemapSection } from '../../data/sitemap-inventory';
 import {
   SITE_ORIGIN,
@@ -56,6 +57,7 @@ const ASSET_EXT = /\.(ico|png|jpg|jpeg|webp|svg|pdf|xml|txt|webmanifest|css|js)$
 const NO_SCHEMA_EXPECTED = ['404.html', 'privacy-policy', 'terms', 'admin/', 'subscribe/', 'search/'];
 
 type Bucket =
+  | 'rhysApproved'
   | 'paragraphs'
   | 'escapedHtml'
   | 'h1'
@@ -85,7 +87,7 @@ type Bucket =
 
 const failures = Object.fromEntries(
   ([
-    'paragraphs', 'escapedHtml', 'h1', 'canonical', 'metaDescription', 'ogImage', 'jsonLdPresent', 'brokenLinks',
+    'rhysApproved', 'paragraphs', 'escapedHtml', 'h1', 'canonical', 'metaDescription', 'ogImage', 'jsonLdPresent', 'brokenLinks',
     'blockingCss', 'ogTitleLength', 'ogDescLength', 'amazonEvent', 'amazonTag', 'affiliateUntracked', 'amazonProductData', 'aorkulerDirect', 'variantTag',
     'relatedLinks', 'pillarTheme', 'jsonLdInvalid', 'offerSeller', 'disclosure', 'missingAssets', 'reviewRating', 'affiliateAttrs', 'breadcrumbs',
   ] as Bucket[]).map((b) => [b, [] as string[]]),
@@ -216,6 +218,38 @@ for (const { rel, html } of pages) {
   for (const problem of htmlParagraphProblems(html, article)) failures.paragraphs.push(`${rel}: ${problem}`);
   const stub = isRedirectStub(html);
   const route = routeOf(rel);
+
+  // Check badges during the existing sweep; no additional page reads or DOM parse.
+  if (html.includes('data-rhys-approved')) {
+    for (const tag of anchors(html)) {
+      const id = attr(tag, 'data-rhys-approved');
+      if (!id) continue;
+      const expectedHref = route === ROUTES.rhysApproved ? `${ROUTES.about}#rhys-approved` : ROUTES.rhysApproved;
+      if (attr(tag, 'href') !== expectedHref || id !== 'brand' && !rhysApprovedProductId(id)) failures.rhysApproved.push(`${rel}: invalid badge ${id}`);
+    }
+    let insideLink = false;
+    for (const [tag] of html.matchAll(/<\/?a\b[^>]*>/g)) {
+      if (tag.startsWith('</')) insideLink = false;
+      else { if (insideLink) failures.rhysApproved.push(`${rel}: nested badge/card links`); insideLink = true; }
+    }
+  }
+  for (const match of html.matchAll(/<div\b[^>]*data-(product-display|review-product)="([^"]+)"[^>]*>/g)) {
+    const id = rhysApprovedProductId(match[2]);
+    let depth = 1, end = match.index! + match[0].length;
+    const divs = /<\/?div\b[^>]*>/g; divs.lastIndex = end;
+    for (let tag; depth && (tag = divs.exec(html));) { depth += tag[0].startsWith('</') ? -1 : 1; end = divs.lastIndex; }
+    const body = html.slice(match.index, end);
+    if (id && !body.includes(`data-rhys-approved="${id}"`) || !id && body.includes('data-rhys-approved=')) failures.rhysApproved.push(`${rel}: approval missing or leaked for ${match[2]}`);
+    if (match[1] === 'review-product') {
+      const href = Object.entries(RHYS_APPROVED_REVIEWS).find(([, productId]) => productId === id)?.[0];
+      if (!href || !body.includes(`href="${href}"`)) failures.rhysApproved.push(`${rel}: review preview lost its primary link`);
+    }
+  }
+  if (route === ROUTES.rhysApproved) {
+    const ids = [...html.matchAll(/data-collection-product="([^"]+)"/g)].map((m) => m[1]);
+    if (JSON.stringify(ids) !== JSON.stringify(RHYS_APPROVED_PRODUCT_IDS)) failures.rhysApproved.push(`${rel}: collection differs from approved products`);
+  }
+  if (route === ROUTES.about && !html.includes('id="rhys-approved"')) failures.rhysApproved.push(`${rel}: explanation anchor missing`);
 
   // Escaped tags rendered as visible text (outside script/style).
   const visible = html
@@ -431,6 +465,9 @@ function report(bucket: Bucket, fix: string): string {
 }
 
 describe('site sweep: every built page', () => {
+  it('keeps approved badges, product displays, and the collection consistent', () => {
+    expect(failures.rhysApproved, report('rhysApproved', 'use the shared approval registry, title row, and badge links')).toEqual([]);
+  });
   it('emits valid paragraph structure everywhere and no empty article paragraphs', () => {
     expect(articlePagesChecked).toBeGreaterThan(0);
     expect(articlePagesChecked).toBe(articleRoutes.size);

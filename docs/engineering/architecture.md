@@ -3,7 +3,7 @@ title: Engineering Architecture
 type: canonical
 domain: engineering
 status: active
-updated: 2026-08-29
+updated: 2026-11-28
 tags:
   - chill-dogs
   - engineering
@@ -91,6 +91,17 @@ Always use aliases in imports, not relative paths from `src/`.
 - Avoid hardcoded content in components — pass content as props from data files.
 
 ---
+
+## Product approval presentation
+
+`ProductTitleRow` composes existing headings with the shared `RhysApprovedBadge`.
+Cards retain `ProductCardShell`, `ProductImageFrame`, `ProductBulletList`, and
+`AffiliateOfferStack`; approval is an addition to the title, not a separate card
+implementation. The badge has patch/wide variants using optimized local assets.
+Dedicated review preview cards keep the primary card link and approval link
+separate, with a stretched primary link preserving the whole-card click target.
+The registry and editorial rules are documented in
+[product data rules](../affiliate/product-data-rules.md#rhys-approved-products).
 
 ## Data-driven pages
 

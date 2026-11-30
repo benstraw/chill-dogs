@@ -1,4 +1,6 @@
 ---
+import { RHYS_APPROVED_REVIEWS } from '@data/products/rhys-approved';
+import ProductTitleRow from './primitives/ProductTitleRow.astro';
 import { getRelatedPages, toRelatedGuideCards } from '@utils/related-pages';
 
 interface RelatedGuide {
@@ -22,19 +24,23 @@ const resolvedGuides = guides ?? (currentHref ? toRelatedGuideCards(await getRel
   <div class="related-guides-inner">
     <h2>{heading}</h2>
     <div class="related-guides-grid">
-      {resolvedGuides.map(({ href, title, description }) => (
-        <a
-          href={href}
-          class="related-guide-card"
+      {resolvedGuides.map(({ href, title, description }) => {
+        const reviewId = RHYS_APPROVED_REVIEWS[href];
+        const CardTag = reviewId ? 'div' : 'a';
+        return (
+        <CardTag
+          data-review-product={reviewId}
+          href={reviewId ? undefined : href}
+          class:list={["related-guide-card", { "review-preview-card": reviewId }]}
           data-track="collector_to_converter_click"
           data-to-page={href}
           data-link-position="related-guides"
         >
-          <h3>{title}</h3>
+          {reviewId ? <ProductTitleRow product={reviewId}><h3><a class="review-preview-link" href={href} data-track="collector_to_converter_click" data-to-page={href} data-link-position="related-guides">{title}</a></h3></ProductTitleRow> : <h3>{title}</h3>}
           <p>{description}</p>
           <span class="related-guide-link">Read the guide &rarr;</span>
-        </a>
-      ))}
+        </CardTag>
+      ); })}
     </div>
   </div>
 </section>

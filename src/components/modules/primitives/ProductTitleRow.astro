@@ -1,0 +1,32 @@
+---
+import { rhysApprovedProductId } from '@data/products/rhys-approved';
+import RhysApprovedBadge from './RhysApprovedBadge.astro';
+
+interface Props {
+  product: string | { id: string; shopPageId?: string };
+  variant?: 'patch' | 'wide';
+  compact?: boolean;
+}
+const { product, variant = 'patch', compact = false } = Astro.props;
+const approvedId = rhysApprovedProductId(product);
+---
+
+<div class:list={['product-title-row', { 'product-title-row--approved': approvedId }]} data-product-display={typeof product === 'string' ? product : product.shopPageId ?? product.id}>
+  <div class="product-title-row__text"><slot /></div>
+  {approvedId && <RhysApprovedBadge productId={approvedId} variant={variant} compact={compact} />}
+</div>
+
+<style>
+  .product-title-row { min-width: 0; }
+  .product-title-row--approved { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+  .product-title-row__text { min-width: 0; flex: 1; }
+  .product-title-row--approved .product-title-row__text :global(h1), .product-title-row--approved .product-title-row__text :global(h2), .product-title-row--approved .product-title-row__text :global(h3), .product-title-row--approved .product-title-row__text :global(h4) { margin-bottom: 0; }
+  :global(.review-preview-card) { position: relative; }
+  :global(.review-preview-link) { color: inherit; text-decoration: none; }
+  :global(.review-preview-link)::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-lg); }
+  :global(.review-preview-link:focus-visible)::after { outline: 3px solid var(--color-primary); outline-offset: -3px; }
+  :global(.review-preview-card .rhys-approved) { position: relative; z-index: 2; }
+  @media (max-width: 440px) {
+    .product-title-row--approved:has(:global(.rhys-approved--wide:not(.rhys-approved--compact))) { flex-wrap: wrap; }
+  }
+</style>

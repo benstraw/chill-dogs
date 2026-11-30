@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { ROUTES } from '@data/routes';
+import { rhysApprovedProductId } from '@data/products/rhys-approved';
+import wide from '../../../images/badges/rhys-approved-horizontal.png';
+import patch from '../../../images/badges/rhys-approved-patch.png';
+
+interface Props {
+  variant?: 'wide' | 'patch';
+  productId?: string;
+  compact?: boolean;
+}
+const { variant = 'patch', productId, compact = false } = Astro.props;
+const approvedId = productId ? rhysApprovedProductId(productId) : undefined;
+const onCollection = Astro.url.pathname === ROUTES.rhysApproved;
+const href = onCollection ? `${ROUTES.about}#rhys-approved` : ROUTES.rhysApproved;
+const width = variant === 'wide' ? (compact ? 128 : 224) : 96;
+---
+
+{(!productId || approvedId) && <a
+  class:list={['rhys-approved', `rhys-approved--${variant}`, { 'rhys-approved--compact': compact }]}
+  href={href}
+  aria-label={onCollection ? 'What Rhys Approved means' : 'See Rhys Approved products'}
+  data-rhys-approved={approvedId ?? 'brand'}
+  data-track="collector_to_converter_click"
+  data-from-page={Astro.url.pathname}
+  data-to-page={href}
+  data-link-position="rhys-approved-badge"
+>
+  <Image src={variant === 'wide' ? wide : patch} alt="Rhys Approved" width={width} widths={[width, width * 2, width * 3]} sizes={variant === 'wide' ? (compact ? '128px' : '(max-width: 640px) 160px, 224px') : '(max-width: 640px) 80px, 96px'} loading="lazy" data-og-image-skip="true" />
+</a>}
+
+<style>
+  .rhys-approved { display: inline-block; flex: 0 0 auto; width: 96px; max-width: 100%; line-height: 0; border-radius: var(--radius-sm); }
+  .rhys-approved--wide { width: 224px; }
+  .rhys-approved--compact { width: 128px; }
+  .rhys-approved :global(img) { display: block; width: 100%; height: auto; }
+  .rhys-approved:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+  @media (max-width: 640px) {
+    .rhys-approved--patch { width: 80px; }
+    .rhys-approved--wide:not(.rhys-approved--compact) { width: 160px; }
+  }
+</style>

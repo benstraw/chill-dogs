@@ -63,7 +63,20 @@ site_system:
     primary: "Amazon affiliate revenue (qualified outbound clicks to purchases)"
     secondary: "collector_to_converter_click rate"
 
+  rhys_approved:
+    registry: "src/data/products/rhys-approved.ts"
+    meaning: "Products used with Rhys and recommended from that experience; product recommendations need not match an exact version."
+    rendering: "Shared ProductTitleRow and RhysApprovedBadge primitives; patch beside card titles, wide beside product-detail titles and review headings. Badges link to /rhys-approved/, or /about/#rhys-approved when already on the collection."
+    identity: "Canonical product IDs with shopPageId aliases; independent of merchants, availability, and documented handsOn testing details."
+    previews: "Only dedicated Fi and Aorkuler review previews inherit approval, never an entire mixed-product guide. Primary preview links remain clickable behind a separate badge link."
+
   page_inventory:
+    - name: "Rhys Approved Products"
+      routes: ["/rhys-approved/"]
+      type: "converter"
+      target_action: "Browse the approved collection and click its canonical merchant offers"
+      metric: "affiliate_outbound_click + amazon_outbound_click"
+      notes: "Seven canonical products in editorial registry order. Shared card primitives, product-detail and dedicated review links, affiliate disclosure, and About explanation. No unrelated product recommendations. About explains approval at /about/#rhys-approved."
     - name: "Home"
       routes: ["/"]
       type: "attractor"
@@ -82,11 +95,13 @@ site_system:
         sits above the first product pick's affiliate link.
         Below it, HomepageBody renders four theme sections via HomepageSection:
         Cooling, Calming, Comfort, and Gear/Travel/Safety (violet, headed to /gear/).
-        Each section shows the 3 latest articles for its theme, up to 5 compact
-        converter links sorted lastUpdated ?? pubDate descending (each with a
-        "See Products →" affordance and hover lift/border-tint/arrow-nudge), and 2
-        product picks from src/data/homepage-picks.ts rendered through the
-        AffiliateLink machinery, so the homepage fires amazon_outbound_click directly.
+        Each section shows, in this order: 2 product picks from src/data/homepage-picks.ts
+        rendered through the AffiliateLink machinery (so the homepage fires
+        amazon_outbound_click directly) beside up to 5 compact converter links sorted
+        lastUpdated ?? pubDate descending (each with a "See Products →" affordance and
+        hover lift/border-tint/arrow-nudge), then the 3 latest articles for its theme.
+        Picks come first because most homepage visits never scroll past the first
+        quarter of the page (roadmap 2h).
         Section link positions follow homepage-{theme}-section-header / -articles / -converters.
         A homepage-inline email signup block sits below HomepageBody as a secondary capture path.
 
@@ -281,10 +296,10 @@ site_system:
       type: "collector"
       collector_subtype: "article"
       target_action: "Route dog-friendly flight service intent to travel, calming, and comfort converters/collectors"
-      metric: "collector_to_converter_click to travel, calming, and comfort pages"
+      metric: "collector_to_converter_click to travel, calming, and comfort pages; amazon_outbound_click from the carrier picks"
       routes:
         - "/travel/dog-friendly-airlines/"
-      notes: "Article collector focused on dog-forward onboard flight options beyond standard under-seat commercial airline pet policies; routes to flying-with-dogs, carrier, travel bag, car anxiety, and road trip pages."
+      notes: "Article collector focused on dog-forward onboard flight options beyond standard under-seat commercial airline pet policies; routes to flying-with-dogs, carrier, travel bag, car anxiety, and road trip pages. After the \"What dog-friendly airline means\" section, which covers under-seat carriers, ConverterPicks shows the first three picks of the airline-carriers converter's classic-soft-sided section (read from its config) with a link to that converter; the Disclosure (showSafety false) sits directly above them."
 
     - name: "How Much Do Dogs Sleep"
       type: "collector"
@@ -392,9 +407,10 @@ site_system:
     - name: "What to Do If Your Dog Runs Away"
       type: "collector"
       target_action: "Route safety-intent traffic to GPS tracker comparison and Rhys story"
-      metric: "collector_to_converter_click to /gear/best-dog-gps-trackers/ and /travel/rhys-ran-away-cerro-san-luis-obispo/"
+      metric: "collector_to_converter_click to /gear/best-dog-gps-trackers/ and /travel/rhys-ran-away-cerro-san-luis-obispo/; amazon_outbound_click from the tracker picks"
       routes:
         - "/safety/what-to-do-if-your-dog-runs-away/"
+      notes: "In Prevention: How Trackers Help, after the tracker-type cards, ConverterPicks shows the first tracker of each type from the GPS converter (cellular, off-grid, Bluetooth; getTrackerTypePicks) under the converter's title, with a link to it; the Disclosure (showSafety false) sits directly above them."
 
     - name: "Flea and Tick Prevention for Dogs"
       type: "collector"
@@ -555,7 +571,7 @@ site_system:
         - "/subscribe/thanks/"
         - "/subscribe/confirmed/"
         - "/shelter-dog-charities/"
-      notes: "/admin/ is the noindex admin landing page and links to the available admin tools. AdminLayout is the shared wrapper for all /admin/ pages and provides a Chill-Dogs logo link back to the admin landing page. /admin/sitemap/ previews the complete build-time sitemap inventory from src/data/sitemap-inventory.ts, which merges static pages with article collection pages and final built share metadata, including post-build OG image rewrites. /admin/products/ is the canonical product inventory review page. Every product in any product data file must flow into this page through src/data/product-catalog.ts; do not hardcode product rows in the admin route. /admin/images/ is the product image curation browser."
+      notes: "About links its existing topic lists to relevant registered guides and product pages; items without a close destination stay plain text. /admin/ is the noindex admin landing page and links to the available admin tools. AdminLayout is the shared wrapper for all /admin/ pages and provides a Chill-Dogs logo link back to the admin landing page. /admin/sitemap/ previews the complete build-time sitemap inventory from src/data/sitemap-inventory.ts, which merges static pages with article collection pages and final built share metadata, including post-build OG image rewrites. /admin/products/ is the canonical product inventory review page. Every product in any product data file must flow into this page through src/data/product-catalog.ts; do not hardcode product rows in the admin route. /admin/images/ is the product image curation browser."
 
   modules:
     workhorse:
@@ -572,6 +588,7 @@ site_system:
       - "CoolingProductCard"
       - "CalmingProductCard"
       - "RelaxationProductCard"
+      - "ConverterPicks"
       - "FAQ"
       - "Disclosure"
       - "InternalLinkStrip"
@@ -593,6 +610,7 @@ site_system:
       - "/calming/"
       - "/comforting/"
       - "/gear/"
+      - "/rhys-approved/"
       - "/about/"
     pillar_theme_contract:
       source: "src/data/pillar-themes.ts"

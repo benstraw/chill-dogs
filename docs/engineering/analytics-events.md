@@ -3,7 +3,7 @@ title: Analytics Events
 type: canonical
 domain: engineering
 status: active
-updated: 2026-08-10
+updated: 2026-11-28
 tags:
   - chill-dogs
   - engineering
@@ -76,6 +76,15 @@ track('hero_impression', { page: 'home' });
 ```
 
 ---
+
+## Rhys Approved navigation
+
+Badge links reuse `collector_to_converter_click`, with `data-link-position` set
+to `rhys-approved-badge`, the current pathname in `data-from-page`, and the
+collection (or About explanation when already on the collection) in `data-to-page`.
+Merchant buttons on the collection retain `affiliate_outbound_click` and the
+Amazon mirror event, with `page_slug` set to `rhys-approved`. Approval does not
+change the merchant destination or the offer stack.
 
 ## Defined events
 

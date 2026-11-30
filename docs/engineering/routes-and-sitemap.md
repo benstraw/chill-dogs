@@ -3,7 +3,7 @@ title: Routes and Sitemap
 type: canonical
 domain: engineering
 status: active
-updated: 2026-08-29
+updated: 2026-11-28
 tags:
   - chill-dogs
   - engineering
@@ -45,6 +45,17 @@ import { ROUTES } from '@data/routes';
 When adding a new page, add its route constant to `ROUTES` first.
 
 ---
+
+## Rhys Approved collection
+
+`ROUTES.rhysApproved` builds `/rhys-approved/` as an indexable converter. Its
+ordered product list comes from `src/data/products/rhys-approved.ts` and resolves
+against the canonical catalog. The same registry controls product badges and
+normalizes duplicate cards through `shopPageId`. Dedicated review preview cards
+use explicit product identities; mixed-product guides keep their own identity.
+Desktop/mobile navigation and the About explanation link to the collection.
+Badges on the collection instead link to `ROUTES.about` plus `#rhys-approved`.
+See [product copy rules](../writing/product-copy-rules.md#rhys-approved).
 
 ## Sitemap inventory
 
