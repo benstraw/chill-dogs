@@ -36,6 +36,8 @@ cards), validly redirected retired URLs, and unused raw caches. Detail pages,
 browse indexes, admin pages, redirect stubs, and script metadata do not count as
 editorial promotion. Missing cache files and cache age are informational; they do
 not establish that a recommendation is outdated.
+Affected-page paths in issue tasks and HTML findings link to their full production
+URLs, so reviewers can open the recommendation directly.
 
 Priorities are configuration/assets/redirect integrity, identity mismatches or
 repeated negative observations, potential availability/newer models, products
@@ -107,6 +109,10 @@ mapping work; a Chewy `/dp/` identifier is never substituted for an Impact item 
 Mapping requires a unique cached `Id`/catalog identity and matching decoded URL,
 not a similar title. An item-endpoint 404 means mapping/feed uncertainty, not proof
 that a storefront listing was discontinued.
+A missing mapping means the checker lacks the connection between a Chewy offer
+and its exact Impact catalog record. Find that record, verify its destination,
+and save the verified record using the selected Chewy cache-refresh procedure
+below. This is checker setup work; a working product link can still lack a mapping.
 When supplied, the cached resource `Uri` must match that identity. Both legacy
 `Item` and current `Items` cache paths are recognized without retaining the cached
 account SID. Live requests always use the documented
