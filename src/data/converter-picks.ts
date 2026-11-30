@@ -8,7 +8,7 @@
  * GPS trackers converter: `getTrackerTypePicks` below.
  */
 import type { AffiliateOffer, ProductVariantGroup } from './products/types';
-import { getTrackersByType, trackerConverterTitle, type TrackerType } from './tracking-products';
+import { getTrackersByType, trackerConverterTitle, trackerProducts, type TrackerType } from './tracking-products';
 
 /** The fields the lean pick card (`RelaxationProductCard`) reads. */
 export interface PickProduct {
@@ -35,15 +35,24 @@ export interface ConverterPicksData {
 export const TRACKER_TYPE_ORDER: readonly TrackerType[] = ['cellular', 'off-grid', 'bluetooth'];
 
 /**
- * The first tracker of each type, in the GPS converter's section order: one
- * cellular, one off-grid and one Bluetooth pick, so a reader sees one option per
- * environment.
+ * The three trackers shown in the runaway-dog article. A slot names either a type
+ * (its first tracker on the GPS converter, so a reorder there carries over) or one
+ * tracker chosen by the editor. Aorkuler replaced the AirTag at editorial review (#436).
  */
+export const TRACKER_PICK_SLOTS: readonly ({ type: TrackerType } | { id: string })[] = [
+  { type: 'cellular' },
+  { type: 'off-grid' },
+  { id: 'aorkuler-pet-tracker' },
+];
+
+/** The runaway-dog article's tracker picks, slot by slot (see TRACKER_PICK_SLOTS). */
 export function getTrackerTypePicks(): ConverterPicksData {
-  const products = TRACKER_TYPE_ORDER.map((type) => {
-    const first = getTrackersByType(type)[0];
-    if (!first) throw new Error(`GPS converter has no ${type} tracker`);
-    return { ...first, category: first.type };
+  const products = TRACKER_PICK_SLOTS.map((slot) => {
+    const pick = 'type' in slot
+      ? getTrackersByType(slot.type)[0]
+      : trackerProducts.find((tracker) => tracker.id === slot.id);
+    if (!pick) throw new Error(`GPS converter has no tracker for ${JSON.stringify(slot)}`);
+    return { ...pick, category: pick.type };
   });
   return { heading: trackerConverterTitle, converterTitle: trackerConverterTitle, products };
 }
