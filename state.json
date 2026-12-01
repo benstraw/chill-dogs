@@ -3112,6 +3112,17 @@
       "provider": "searchapi",
       "verdict": "unknown",
       "detail": "searchapi: budget; availability unknown."
+    },
+    {
+      "listing": "amazon:B0DS6B6S2R",
+      "at": "2026-12-01T03:31:43.290Z",
+      "provider": "searchapi",
+      "source": "live",
+      "verdict": "available",
+      "detail": "Recognized product and explicit provider availability.",
+      "identityVerified": true,
+      "title": "Noah & Paw XL Dog Bed Orthopedic Memory Foam Cooling Gel 45x35x9.1 in",
+      "stock": "In Stock"
     }
   ],
   "reviews": {},
@@ -5045,7 +5056,7 @@
       "integration": "amazon",
       "run": "46569118288-1",
       "reserved": 25,
-      "used": 0,
+      "used": 2,
       "at": "2026-12-01T03:31:43.290Z"
     }
   ],
