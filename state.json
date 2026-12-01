@@ -3131,6 +3131,17 @@
       "provider": "searchapi",
       "verdict": "unknown",
       "detail": "searchapi: quota; availability unknown."
+    },
+    {
+      "listing": "chewy:https://www.chewy.com/dp/2103910",
+      "at": "2026-12-01T03:31:43.290Z",
+      "source": "live",
+      "provider": "impact",
+      "verdict": "available",
+      "detail": "Impact-reported availability; feed data is not a real-time storefront guarantee.",
+      "identityVerified": true,
+      "title": "Canine Canyon Rover Rescue Dog Carry Support Harness, Bright Blue",
+      "stock": "InStock"
     }
   ],
   "reviews": {},
@@ -5072,7 +5083,7 @@
       "integration": "impact",
       "run": "46569118288-1",
       "reserved": 10,
-      "used": 0,
+      "used": 3,
       "at": "2026-12-01T03:31:43.290Z"
     }
   ],
