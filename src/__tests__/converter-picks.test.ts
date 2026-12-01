@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest';
 
-import { getTrackerTypePicks, TRACKER_TYPE_ORDER } from '../data/converter-picks';
+import { getTrackerTypePicks, TRACKER_PICK_SLOTS } from '../data/converter-picks';
 import { getTrackersByType, trackerConverterTitle } from '../data/tracking-products';
 
 describe('getTrackerTypePicks', () => {
-  it('takes the first tracker of each type, in the GPS converter section order', () => {
+  it('fills each slot: the first tracker of a type, or the editor-chosen tracker', () => {
     const picks = getTrackerTypePicks();
-    expect(picks.products.map((p) => p.id)).toEqual(TRACKER_TYPE_ORDER.map((type) => getTrackersByType(type)[0].id));
-    expect(picks.products.map((p) => p.category)).toEqual(['cellular', 'off-grid', 'bluetooth']);
+    expect(picks.products.map((p) => p.id)).toEqual(
+      TRACKER_PICK_SLOTS.map((slot) => ('type' in slot ? getTrackersByType(slot.type)[0].id : slot.id)),
+    );
+  });
+
+  it('shows Aorkuler instead of the AirTag, as chosen at editorial review (#436)', () => {
+    const ids = getTrackerTypePicks().products.map((p) => p.id);
+    expect(ids).toContain('aorkuler-pet-tracker');
+    expect(ids).not.toContain('apple-airtag-2nd-gen');
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("reuses the converter's own title for the heading and the link, so the article adds no copy", () => {
@@ -20,7 +28,7 @@ describe('getTrackerTypePicks', () => {
     for (const product of getTrackerTypePicks().products) {
       expect(product.name).toBeTruthy();
       expect(product.bullets).toHaveLength(3);
-      expect(product.image?.src).toMatch(/^https:\/\//);
+      expect(product.image?.src).toMatch(/^(https:\/\/|\/images\/)/);
     }
   });
 });
