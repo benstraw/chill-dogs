@@ -12,9 +12,20 @@ const articlesDir = path.join(projectRoot, 'src', 'content', 'articles');
 const outDir = path.join(projectRoot, 'public', 'og');
 const logoPath = path.join(projectRoot, 'public', 'images', 'chill-dogs-logo-padded.png');
 
-const logoDataUri = existsSync(logoPath)
-  ? `data:image/png;base64,${readFileSync(logoPath).toString('base64')}`
-  : null;
+function pngDataUri(filePath) {
+  return existsSync(filePath)
+    ? `data:image/png;base64,${readFileSync(filePath).toString('base64')}`
+    : null;
+}
+
+const logoDataUri = pngDataUri(logoPath);
+
+// A missing side image is a broken share card, not a silent fallback.
+function sideImageDataUri(record) {
+  const dataUri = pngDataUri(path.join(projectRoot, record.ogSideImage));
+  if (!dataUri) throw new Error(`[og] ${record.pathname}: ogSideImage not found: ${record.ogSideImage}`);
+  return dataUri;
+}
 const PRODUCT_OG_ROUTES = new Set(
   staticSitemapSections
     .flatMap((section) => section.pages)
@@ -36,11 +47,20 @@ const INFORMER_ROUTES = new Set([
   '/terms/',
 ]);
 
-// Per-route overrides for headline and CTA (keyed by pathname)
-const ROUTE_OVERRIDES = {
+// Per-route overrides (keyed by pathname): headline, CTA, page type, theme,
+// an optional subline under the headline, and an optional square image
+// (`ogSideImage`, a PNG path from the project root) drawn on the right half.
+export const ROUTE_OVERRIDES = {
   '/': {
     ogHeadline: 'Cooling, Calming & Comforting Products for Dogs',
     ogCta: 'See the Products',
+  },
+  '/rhys-approved/': {
+    ogHeadline: 'Rhys Approved Products',
+    ogSubline: 'Gear we use with Rhys',
+    pageType: 'converter',
+    ogTheme: 'rhys',
+    ogSideImage: 'src/images/badges/rhys-approved-patch.png',
   },
 };
 
@@ -52,6 +72,70 @@ const THEME_BY_PREFIX = [
   { prefix: '/travel/', theme: 'gear' },
   { prefix: '/safety/', theme: 'gear' },
 ];
+
+export const OG_THEMES = {
+  cooling: {
+    bg1: '#E4EFF5',
+    bg2: '#A8C8D8',
+    ink: '#173746',
+    accent: '#1C4A5E',
+    pillBg: '#1C4A5E',
+    pillInk: '#FFFFFF',
+    blobA: '#4A8BAA',
+    blobB: '#A8C8D8',
+  },
+  calming: {
+    bg1: '#EBF2EB',
+    bg2: '#AEBFAA',
+    ink: '#243528',
+    accent: '#2F5B3D',
+    pillBg: '#2F5B3D',
+    pillInk: '#FFFFFF',
+    blobA: '#4A7A5A',
+    blobB: '#AEBFAA',
+  },
+  comfort: {
+    bg1: '#F7EDEB',
+    bg2: '#C9AAAE',
+    ink: '#3D2226',
+    accent: '#8C4A52',
+    pillBg: '#7A3840',
+    pillInk: '#FFFFFF',
+    blobA: '#A06068',
+    blobB: '#C9AAAE',
+  },
+  gear: {
+    bg1: '#EFEAF6',
+    bg2: '#B7A8D3',
+    ink: '#2A1F45',
+    accent: '#5B3D8C',
+    pillBg: '#5B3D8C',
+    pillInk: '#FFFFFF',
+    blobA: '#7A5AAE',
+    blobB: '#B7A8D3',
+  },
+  neutral: {
+    bg1: '#F0F0F0',
+    bg2: '#B8B8B8',
+    ink: '#222222',
+    accent: '#555555',
+    pillBg: '#333333',
+    pillInk: '#FFFFFF',
+    blobA: '#888888',
+    blobB: '#C4C4C4',
+  },
+  // Picked up from the Rhys Approved badge: cream, sage, rust.
+  rhys: {
+    bg1: '#F6F0E4',
+    bg2: '#C9D3BE',
+    ink: '#2A2522',
+    accent: '#B85A2E',
+    pillBg: '#2A2522',
+    pillInk: '#FFFFFF',
+    blobA: '#7FA07F',
+    blobB: '#D98A5F',
+  },
+};
 
 function normalizeWhitespace(value) {
   return value.replace(/\s+/g, ' ').trim();
@@ -91,7 +175,7 @@ function slugFromPathname(pathname) {
 }
 
 function inferTheme(pathname, explicitTheme) {
-  if (explicitTheme === 'cooling' || explicitTheme === 'calming' || explicitTheme === 'comfort') {
+  if (explicitTheme && explicitTheme !== 'neutral' && OG_THEMES[explicitTheme]) {
     return explicitTheme;
   }
 
@@ -186,68 +270,31 @@ function wrapText(text, maxCharsPerLine, maxLines) {
   return lines;
 }
 
-export function renderOgSvg({ headline, cta, theme }) {
-  const themes = {
-    cooling: {
-      bg1: '#E4EFF5',
-      bg2: '#A8C8D8',
-      ink: '#173746',
-      accent: '#1C4A5E',
-      pillBg: '#1C4A5E',
-      pillInk: '#FFFFFF',
-      blobA: '#4A8BAA',
-      blobB: '#A8C8D8',
-    },
-    calming: {
-      bg1: '#EBF2EB',
-      bg2: '#AEBFAA',
-      ink: '#243528',
-      accent: '#2F5B3D',
-      pillBg: '#2F5B3D',
-      pillInk: '#FFFFFF',
-      blobA: '#4A7A5A',
-      blobB: '#AEBFAA',
-    },
-    comfort: {
-      bg1: '#F7EDEB',
-      bg2: '#C9AAAE',
-      ink: '#3D2226',
-      accent: '#8C4A52',
-      pillBg: '#7A3840',
-      pillInk: '#FFFFFF',
-      blobA: '#A06068',
-      blobB: '#C9AAAE',
-    },
-    gear: {
-      bg1: '#EFEAF6',
-      bg2: '#B7A8D3',
-      ink: '#2A1F45',
-      accent: '#5B3D8C',
-      pillBg: '#5B3D8C',
-      pillInk: '#FFFFFF',
-      blobA: '#7A5AAE',
-      blobB: '#B7A8D3',
-    },
-    neutral: {
-      bg1: '#F0F0F0',
-      bg2: '#B8B8B8',
-      ink: '#222222',
-      accent: '#555555',
-      pillBg: '#333333',
-      pillInk: '#FFFFFF',
-      blobA: '#888888',
-      blobB: '#C4C4C4',
-    },
-  };
-
-  const t = themes[theme] || themes.neutral;
-  const headlineLines = wrapText(escapeXml(headline), 26, 3);
+/**
+ * One general share card as SVG. `sideImage` (a data URI of a square image) puts
+ * that image on the right half and narrows the text column to the left; `subline`
+ * adds one short line under the headline, which then wraps to at most two lines
+ * so the subline never runs into the CTA pill.
+ *
+ * @param {{ headline: string, cta?: string, theme?: string, subline?: string, sideImage?: string | null }} options
+ */
+export function renderOgSvg({ headline, cta, theme, subline = '', sideImage = null }) {
+  const t = OG_THEMES[theme] || OG_THEMES.neutral;
+  const headlineLines = wrapText(escapeXml(headline), sideImage ? 16 : 26, subline ? 2 : 3);
   const lineHeight = 76;
   const headlineY = 255;
+  const sublineY = headlineY + (headlineLines.length - 1) * lineHeight + 64;
 
   const headlineSvg = headlineLines
     .map((line, index) => `<tspan x="80" y="${headlineY + index * lineHeight}">${line}</tspan>`)
     .join('');
+
+  const blobs = sideImage
+    ? `<circle cx="930" cy="315" r="290" fill="${t.blobA}" opacity="0.16" />
+  <circle cx="200" cy="580" r="140" fill="${t.blobB}" opacity="0.12" />`
+    : `<circle cx="1060" cy="100" r="200" fill="${t.blobA}" opacity="0.14" />
+  <circle cx="1130" cy="580" r="260" fill="${t.blobB}" opacity="0.18" />
+  <circle cx="200" cy="580" r="140" fill="${t.blobA}" opacity="0.08" />`;
 
   const logoEl = logoDataUri
     ? `<image href="${logoDataUri}" x="92" y="52" width="64" height="64" />`
@@ -266,9 +313,7 @@ export function renderOgSvg({ headline, cta, theme }) {
   <rect width="1200" height="630" fill="url(#bg)" />
 
   <!-- Decorative blobs -->
-  <circle cx="1060" cy="100" r="200" fill="${t.blobA}" opacity="0.14" />
-  <circle cx="1130" cy="580" r="260" fill="${t.blobB}" opacity="0.18" />
-  <circle cx="200" cy="580" r="140" fill="${t.blobA}" opacity="0.08" />
+  ${blobs}
 
   <!-- Header card (frosted) -->
   <rect x="80" y="42" width="460" height="88" rx="14" fill="white" opacity="0.38" />
@@ -286,6 +331,11 @@ export function renderOgSvg({ headline, cta, theme }) {
   <text x="80" y="${headlineY}" font-size="66" font-family="'Nunito', Arial, sans-serif" fill="${t.ink}" font-weight="800" letter-spacing="-0.5">
     ${headlineSvg}
   </text>
+${subline ? `
+  <!-- Subline -->
+  <text x="80" y="${sublineY}" font-size="30" font-family="'Inter', Arial, sans-serif" fill="${t.ink}" opacity="0.75" font-weight="600">
+    ${escapeXml(clampText(subline, sideImage ? 32 : 48))}
+  </text>` : ''}
 
 ${cta ? `
   <!-- CTA pill -->
@@ -293,6 +343,9 @@ ${cta ? `
   <text x="340" y="519" text-anchor="middle" font-size="32" font-family="'Inter', Arial, sans-serif" fill="${t.pillInk}" font-weight="700" letter-spacing="0.2">
     ${escapeXml(clampText(cta, 42))}
   </text>` : ''}
+${sideImage ? `
+  <!-- Side image -->
+  <image href="${sideImage}" x="650" y="25" width="580" height="580" />` : ''}
 </svg>`;
 }
 
@@ -465,6 +518,8 @@ async function generateOgImages() {
       headline,
       cta,
       theme: inferTheme(record.pathname, record.ogTheme),
+      subline: record.ogSubline,
+      sideImage: record.ogSideImage ? sideImageDataUri(record) : null,
     });
 
     const targetPath = path.join(outDir, `${slugFromPathname(record.pathname)}.jpg`);
