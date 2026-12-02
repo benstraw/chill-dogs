@@ -275,6 +275,8 @@ function wrapText(text, maxCharsPerLine, maxLines) {
  * that image on the right half and narrows the text column to the left; `subline`
  * adds one short line under the headline, which then wraps to at most two lines
  * so the subline never runs into the CTA pill.
+ *
+ * @param {{ headline: string, cta?: string, theme?: string, subline?: string, sideImage?: string | null }} options
  */
 export function renderOgSvg({ headline, cta, theme, subline = '', sideImage = null }) {
   const t = OG_THEMES[theme] || OG_THEMES.neutral;
