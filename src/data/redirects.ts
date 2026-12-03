@@ -1,3 +1,5 @@
+import { ROUTES } from './routes';
+
 /**
  * Redirects for retired or alias URLs, used by astro.config.mjs (dev, preview and the
  * static redirect stubs). Production serves the same rules from vercel.json; the two
@@ -41,4 +43,8 @@ export const redirects: Record<string, string | { status: 301 | 302 | 307 | 308;
   // Duplicate /shop/ page for the OHMO bowl (B0C9TX38RZ). The car-cooling card now
   // shares the hydration record's page (shopPageId in src/data/cooling-products.ts).
   '/shop/ohmo-spill-proof-bowl/': '/shop/ohmo-spill-proof-dog-bowl/',
+  // Retired travel bags from issue #461.
+  [ROUTES.shop + 'clawist-dog-travel-bag/']: ROUTES.comfortTravelBags,
+  [ROUTES.shop + 'delomo-dog-travel-backpack/']: ROUTES.comfortTravelBags,
+  [ROUTES.shop + 'fct-dog-travel-backpack/']: ROUTES.comfortTravelBags,
 };

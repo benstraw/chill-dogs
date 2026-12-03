@@ -1228,19 +1228,6 @@ export const relaxationProducts: RelaxationProduct[] = [
   // ── Travel Bags ───────────────────────────────────────────────────────────
 
   {
-    id: 'fct-dog-travel-backpack',
-    asin: 'B0F8H5ZVYC',
-    name: 'FCT Dog Travel Backpack',
-    category: 'travel-bags',
-    amazonUrl: 'https://www.amazon.com/dp/B0F8H5ZVYC/?tag=chill-dogs-20',
-    bullets: [
-      'Multiple pockets organize food, treats, collapsible bowl, leash, and documents in separate compartments',
-      'Main carry pocket is large enough for a day\'s worth of supplies without overpacking',
-      'Padded back panel and adjustable straps make it comfortable to carry through long airport terminals',
-    ],
-    image: { src: 'https://m.media-amazon.com/images/I/61RB5siFcXL._SL500_.jpg', alt: 'FCT Dog Travel Backpack' },
-  },
-  {
     id: 'igolumon-dog-travel-bag',
     asin: 'B0D1C7LTPF',
     name: 'Igolumon Dog Travel Bag',
@@ -1252,19 +1239,6 @@ export const relaxationProducts: RelaxationProduct[] = [
       'Doubles as an under-seat personal item on many airlines when lightly packed',
     ],
     image: { src: 'https://m.media-amazon.com/images/I/81rNHYHsJaL._SL500_.jpg', alt: 'Igolumon Dog Travel Bag' },
-  },
-  {
-    id: 'delomo-dog-travel-backpack',
-    asin: 'B0B7XM2JF4',
-    name: 'DELOMO Dog Travel Backpack',
-    category: 'travel-bags',
-    amazonUrl: 'https://www.amazon.com/dp/B0B7XM2JF4/?tag=chill-dogs-20',
-    bullets: [
-      'Six-compartment layout with labeled sections for food, treats, bowls, leash, waste bags, and paperwork',
-      'Insulated food pocket keeps kibble dry and separated from other gear throughout a long travel day',
-      'Fits comfortably over rolling luggage handle so you don\'t have to carry it through the airport',
-    ],
-    image: { src: 'https://m.media-amazon.com/images/I/81OVQqFgiUL._SL500_.jpg', alt: 'DELOMO Dog Travel Backpack' },
   },
   {
     id: 'mancro-dog-travel-bag',
@@ -1330,19 +1304,6 @@ export const relaxationProducts: RelaxationProduct[] = [
       'Duffel-style carry with both shoulder strap and handles for flexibility in different transit environments',
     ],
     image: { src: 'https://m.media-amazon.com/images/I/81em6fyVBFL._SL500_.jpg', alt: 'Mobile Dog Gear Week Away Bag' },
-  },
-  {
-    id: 'clawist-dog-travel-bag',
-    asin: 'B0G64FN8VQ',
-    name: 'Clawist Dog Travel Bag',
-    category: 'travel-bags',
-    amazonUrl: 'https://www.amazon.com/dp/B0G64FN8VQ/?tag=chill-dogs-20',
-    bullets: [
-      'Slim profile fits under most airline seats as a personal item without using carry-on overhead space',
-      'Quick-access front pocket keeps leash, treats, and boarding documents reachable without opening the main compartment',
-      'Includes a lightweight collapsible bowl that tucks into a dedicated side pocket',
-    ],
-    image: { src: 'https://m.media-amazon.com/images/I/71VR8shgxpL._SL500_.jpg', alt: 'Clawist Dog Travel Bag' },
   },
   {
     id: 'anild-dog-travel-backpack',

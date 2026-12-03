@@ -834,7 +834,7 @@ export const staticSitemapSections: SitemapSection[] = [
           ROUTES.roadTrip,
         ],
         relatedLabel: 'Best Dog Travel Bags',
-        heroProduct: comfortHero('delomo-dog-travel-backpack', 'Best Overall', 'DELOMO Dog Travel Backpack'),
+        heroProduct: comfortHero('petami-dog-travel-backpack', 'Backpack Pick'),
         pubDate: new Date('2026-04-29'),
       }),
       createSitemapPage({
