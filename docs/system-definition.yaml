@@ -721,6 +721,18 @@ site_system:
       to: "/comforting/best-orthopedic-dog-beds/"
       status: 301
       reason: "Product retired (#375)."
+    - from: "/shop/clawist-dog-travel-bag/"
+      to: "/comforting/best-dog-travel-bags-for-flying/"
+      status: 301
+      reason: "Amazon listing unavailable with no known restock date (#461)."
+    - from: "/shop/delomo-dog-travel-backpack/"
+      to: "/comforting/best-dog-travel-bags-for-flying/"
+      status: 301
+      reason: "Amazon listing unavailable with no known restock date (#461)."
+    - from: "/shop/fct-dog-travel-backpack/"
+      to: "/comforting/best-dog-travel-bags-for-flying/"
+      status: 301
+      reason: "Amazon listing unavailable with no known restock date (#461)."
     - from: "/shop/carolina-pet-bolster-lg/"
       to: "/comforting/best-orthopedic-dog-beds/"
       status: 301
