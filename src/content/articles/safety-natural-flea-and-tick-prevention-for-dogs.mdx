@@ -19,6 +19,8 @@ import Hero from '@components/modules/Hero.astro';
 import InternalLinkStrip from '@components/modules/InternalLinkStrip.astro';
 import Disclosure from '@components/modules/Disclosure.astro';
 import AffiliateLink from '@components/AffiliateLink.astro';
+import MerchantAffiliateLink from '@components/MerchantAffiliateLink.astro';
+import { buildAwinOffer } from '@data/affiliate/awin';
 import { ROUTES } from '@data/routes';
 
 export const pageSlug = 'natural-flea-and-tick-prevention-for-dogs';
@@ -86,6 +88,9 @@ export const primarySources = [
   {
     title: 'Wondercide: Flea & Tick Pets + Home Label Details',
     href: 'https://www.wondercide.com/products/natural-flea-tick-mosquito-control-for-dogs-evolv',
+    // Wondercide is an Awin merchant: a link to its site is an affiliate link, so it goes
+    // through the tracked offer (and is disclosed on this page) rather than a plain href.
+    offer: buildAwinOffer('wondercide', 'https://www.wondercide.com/products/natural-flea-tick-mosquito-control-for-dogs-evolv'),
   },
 ];
 
@@ -183,9 +188,15 @@ export const primarySources = [
     <ul>
       {primarySources.map((source) => (
         <li>
-          <a href={source.href} target="_blank" rel="noopener noreferrer">
-            {source.title}
-          </a>
+          {source.offer ? (
+            <MerchantAffiliateLink offer={source.offer} product={{ name: source.title }} pageType="collector" pageSlug={pageSlug}>
+              {source.title}
+            </MerchantAffiliateLink>
+          ) : (
+            <a href={source.href} target="_blank" rel="noopener noreferrer">
+              {source.title}
+            </a>
+          )}
         </li>
       ))}
     </ul>

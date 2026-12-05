@@ -312,13 +312,17 @@ describe('multi-merchant product offers', () => {
     }
   });
 
-  it('offers the Wondercide shampoo on both Amazon and Chewy', () => {
+  it('offers the Wondercide shampoo direct (Awin), on Amazon and on Chewy', () => {
     const shampoo = fleaTickProducts.find((entry) => entry.id === 'wondercide-shampoo-amazon');
     expect(shampoo, 'wondercide-shampoo-amazon missing from flea/tick products').toBeTruthy();
 
     const offers = getOffers(shampoo!);
-    expect(offers.map((offer) => offer.merchant)).toEqual(['amazon', 'chewy']);
+    expect(offers.map((offer) => offer.merchant)).toEqual(['wondercide', 'amazon', 'chewy']);
     expect(offers.find((offer) => offer.merchant === 'amazon')?.asin).toBe('B09WLSNZZC');
+
+    const direct = offers.find((offer) => offer.merchant === 'wondercide');
+    expect(direct!.url).toMatch(/^https:\/\/www\.awin1\.com\/cread\.php\?awinmid=102533&awinaffid=3019981&ued=/);
+    expect(direct!.canonicalUrl).toMatch(/^https:\/\/www\.wondercide\.com\/products\//);
 
     const chewy = offers.find((offer) => offer.merchant === 'chewy');
     expect(chewy!.url).toMatch(/^https:\/\/chewy\.sjv\.io\//);
@@ -489,5 +493,12 @@ describe('multi-merchant product offers', () => {
       .filter((file) => provider.test(readFileSync(path.join(root, file), 'utf8')));
 
     expect(offenders, 'render editorial fields from the product records, not provider caches').toEqual([]);
+  });
+});
+
+describe('Wondercide spray offers', () => {
+  it('leads with the direct Awin offer, then Amazon, then Chewy', () => {
+    const spray = fleaTickProducts.find((entry) => entry.id === 'wondercide-spray-lemongrass-32oz');
+    expect(getOffers(spray!).map((offer) => offer.merchant)).toEqual(['wondercide', 'amazon', 'chewy']);
   });
 });

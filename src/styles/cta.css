@@ -127,6 +127,33 @@
   outline-color: #1c49c2;
 }
 
+/* ---- network default: any Awin merchant gets a branded button with no CSS of its own ----
+ *
+ * Same two-selector shape as the merchant blocks (the (0,4,0) one outranks the
+ * `[data-tone][data-variant]` secondary rule). It sits BEFORE the per-merchant overrides
+ * on purpose: a merchant with its own colors (Aorkuler, below) has equal specificity and
+ * wins by coming later. A new Awin merchant needs nothing here. #1f6f5c on white text is
+ * ~6:1, past AA.
+ */
+.ui-cta[data-network='awin'],
+.ui-cta[data-tone][data-variant][data-network='awin'] {
+  background: #1f6f5c;
+  color: #fff;
+  border: 1px solid #1f6f5c;
+}
+
+.ui-cta[data-network='awin']:hover,
+.ui-cta[data-tone][data-variant][data-network='awin']:hover {
+  background: #14503f;
+  color: #fff;
+  border: 1px solid #14503f;
+}
+
+.ui-cta[data-network='awin']:focus-visible,
+.ui-cta[data-tone][data-variant][data-network='awin']:focus-visible {
+  outline-color: #1f6f5c;
+}
+
 /* ---- merchant override: aorkuler stays amber regardless of tone/variant ----
  *
  * Same two-selector shape as the Chewy block above and for the same reason: the

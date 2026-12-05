@@ -1,4 +1,5 @@
 import { createChewyAffiliateLinkWithBase } from '../lib/affiliate/chewy';
+import { buildAwinOffer } from './affiliate/awin';
 import type { AffiliateOffer, OfferBackedProduct } from './products/types';
 
 export type FleaTickProductCategory =
@@ -65,6 +66,16 @@ function chewyOffer(canonicalUrl: string, articleSlug: string): AffiliateOffer {
     status: 'active',
   };
 }
+
+/** Wondercide sells direct through Awin; the raw product page is the offer's canonicalUrl. */
+function wondercideOffer(productUrl: string): AffiliateOffer {
+  return buildAwinOffer('wondercide', productUrl);
+}
+
+const WONDERCIDE_SHAMPOO_URL =
+  'https://www.wondercide.com/products/flea-tick-shampoo-for-dogs-cats-with-natural-essential-oils?variant=46349391036593';
+const WONDERCIDE_SPRAY_URL =
+  'https://www.wondercide.com/products/natural-flea-tick-mosquito-control-for-dogs-evolv?variant=32806482444372';
 
 export const fleaTickProducts: FleaTickProduct[] = [
   {
@@ -239,6 +250,7 @@ export const fleaTickProducts: FleaTickProduct[] = [
     asin: 'B09WLSNZZC',
     amazonUrl: amazonUrl('B09WLSNZZC'),
     offers: [
+      wondercideOffer(WONDERCIDE_SHAMPOO_URL),
       amazonOffer('B09WLSNZZC'),
       chewyOffer('https://www.chewy.com/wondercide-flea-tick-peppermint-cat/dp/639662', 'best-flea-and-tick-products-for-dogs'),
     ],
@@ -394,6 +406,7 @@ export const fleaTickProducts: FleaTickProduct[] = [
     asin: 'B00V75QXEY',
     amazonUrl: amazonUrl('B00V75QXEY'),
     offers: [
+      wondercideOffer(WONDERCIDE_SPRAY_URL),
       amazonOffer('B00V75QXEY'),
       chewyOffer('https://www.chewy.com/wondercide-flea-tick-dogs-home/dp/253125', 'best-flea-and-tick-products-for-dogs'),
     ],

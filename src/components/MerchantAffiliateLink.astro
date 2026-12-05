@@ -65,6 +65,7 @@ const ctaClass = isCta ? ['ui-cta', className].filter(Boolean).join(' ') : class
   data-track={dataTrack}
   data-track-also={dataTrackAlso}
   data-merchant={offer.merchant}
+  data-network={merchant.network}
   data-product-id={product.id}
   data-product-name={product.name}
   data-product-category={product.category}
@@ -96,6 +97,19 @@ const ctaClass = isCta ? ['ui-cta', className].filter(Boolean).join(' ') : class
     color: #fff;
   }
 
+  a[data-network="awin"]:not(.ui-cta) {
+    background: #1f6f5c;
+    color: #fff;
+    border-color: #1f6f5c;
+  }
+
+  a[data-network="awin"]:not(.ui-cta):hover {
+    background: #14503f;
+    border-color: #14503f;
+    color: #fff;
+  }
+
+  /* After the network rule above: Aorkuler keeps its own amber. */
   a[data-merchant="aorkuler"]:not(.ui-cta) {
     background: #f7a600;
     color: #1a1a1a;
