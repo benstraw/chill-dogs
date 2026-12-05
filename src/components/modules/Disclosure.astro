@@ -1,8 +1,16 @@
 ---
+import { merchants } from '@data/products/merchants';
 import { ROUTES } from '@data/routes';
+import type { MerchantId } from '@data/products/types';
 
 interface Props {
   showSafety?: boolean;
+  /**
+   * Opt-in. Name the merchants this page links to. Omit it and the warning says
+   * "Amazon, Chewy, and our partner brands", which stays true as merchants are added
+   * (the full list lives on /affiliate-disclosure/).
+   */
+  merchants?: MerchantId[];
   /**
    * Opt-in. Set on any page reviewing a unit the brand supplied, so the material
    * connection is stated on the page itself and not only in the affiliate line.
@@ -10,7 +18,16 @@ interface Props {
   providedProduct?: string;
 }
 
-const { showSafety = true, providedProduct } = Astro.props;
+const { showSafety = true, providedProduct, merchants: pageMerchants } = Astro.props;
+
+function joinNames(names: string[]): string {
+  if (names.length <= 2) return names.join(' and ');
+  return `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
+}
+
+const linkedTo = pageMerchants?.length
+  ? joinNames(pageMerchants.map((id) => merchants[id].label))
+  : 'Amazon, Chewy, and our partner brands';
 ---
 
 <aside class="disc" aria-label="Disclosures" data-affiliate-disclosure>
@@ -21,7 +38,7 @@ const { showSafety = true, providedProduct } = Astro.props;
       </p>
     )}
     <p class="disc-affiliate">
-      <strong>Affiliate Disclosure:</strong> This page contains affiliate links to Amazon, Chewy, and Aorkuler. If you purchase through these links,
+      <strong>Affiliate Disclosure:</strong> This page contains affiliate links to {linkedTo}. If you purchase through these links,
       we earn a small commission at no extra cost to you. This supports our ability to research and recommend products.
       <a href={ROUTES.affiliateDisclosure}>Full disclosure</a>.
     </p>

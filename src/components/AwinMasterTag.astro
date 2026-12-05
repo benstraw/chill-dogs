@@ -1,0 +1,31 @@
+---
+import { AWIN_MASTERTAG_SRC } from '@data/affiliate/awin';
+
+/**
+ * Awin's Publisher MasterTag: one script for every Awin advertiser (Toolbox > Publisher
+ * MasterTag in the Awin dashboard decides which plugins it runs).
+ *
+ * Off unless PUBLIC_AWIN_MASTERTAG is 'true'. Before turning it on, leave the link
+ * converter and auto-disclosure plugins off in Awin: they could rewrite the Amazon, Chewy
+ * and Awin links already built here, and duplicate our own disclosure.
+ *
+ * Production hosts only, the same rule Analytics.astro uses, so dev servers and preview
+ * deploys never fire Awin's tracking.
+ */
+const enabled = import.meta.env.PUBLIC_AWIN_MASTERTAG === 'true';
+---
+
+{enabled && (
+  <script is:inline define:vars={{ src: AWIN_MASTERTAG_SRC }}>
+    (function () {
+      var h = window.location.hostname;
+      if (h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '0.0.0.0') return;
+      if (h.endsWith('.localhost') || h.endsWith('.vercel.app')) return;
+      if (/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)) return;
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      document.body.appendChild(s);
+    })();
+  </script>
+)}

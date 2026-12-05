@@ -6,6 +6,7 @@ import ProductCardShell from './primitives/ProductCardShell.astro';
 import ProductImageFrame from './primitives/ProductImageFrame.astro';
 import type { FleaTickProduct } from '@data/flea-tick-products';
 import { getOffers } from '@data/products/offers';
+import { merchants } from '@data/products/merchants';
 
 interface Props {
   product: FleaTickProduct;
@@ -67,7 +68,12 @@ const metadata = [
         return product.ctaLabel ?? (index === 0 ? 'Check price on Amazon' : 'See on Amazon');
       }
 
-      return product.rxRequired ? 'Check price on Chewy (Rx upload)' : 'Check price on Chewy';
+      if (offer.merchant === 'chewy') {
+        return product.rxRequired ? 'Check price on Chewy (Rx upload)' : 'Check price on Chewy';
+      }
+
+      // Direct-from-brand offers (Awin merchants) keep their registry copy.
+      return merchants[offer.merchant].ctaCopy;
     }}
   />
 </ProductCardShell>

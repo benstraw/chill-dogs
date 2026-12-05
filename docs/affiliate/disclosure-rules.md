@@ -3,7 +3,7 @@ title: Affiliate Disclosure Rules
 type: canonical
 domain: affiliate
 status: active
-updated: 2026-11-26
+updated: 2026-12-05
 tags:
   - chill-dogs
   - affiliate
@@ -11,6 +11,7 @@ tags:
   - ftc
   - compliance
 related:
+  - awin.md
   - amazon-associates-rules.md
   - product-data-rules.md
   - ../writing/product-copy-rules.md
@@ -68,9 +69,15 @@ The full `/affiliate-disclosure/` informer page is linked from the site footer o
 Keep disclosure language accurate and plain. The `Disclosure` component has approved language built in — do not override it with weaker or misleading alternatives.
 
 The disclosure explains:
-- Chill-Dogs earns commissions from Amazon on qualifying purchases made through links on the site
+- Chill-Dogs earns commissions from Amazon, Chewy and partner brands on qualifying purchases made through links on the site
 - This does not affect the price the reader pays
 - Products are curated based on research, not paid placement
+
+---
+
+## Merchant names come from the registry
+
+Do not type merchant names into the `Disclosure` warning, the footer or `/affiliate-disclosure/`. They read `src/data/products/merchants.ts`: the warning says "Amazon, Chewy, and our partner brands" (or names the merchants passed in its optional `merchants` prop), and `/affiliate-disclosure/` lists every Awin merchant with its blurb. Adding a merchant to the registry updates all three. `awin.test.ts` fails if one of them hardcodes an Awin merchant's name. The paidforadvertising.com link goes on the overview page and the footer only; see [`awin.md`](awin.md).
 
 ---
 

@@ -1,4 +1,8 @@
-export type MerchantId = 'amazon' | 'chewy' | 'aorkuler';
+/** Add an Awin advertiser here, then in merchants.ts. Nothing else is required (docs/affiliate/awin.md). */
+export type MerchantId = 'amazon' | 'chewy' | 'aorkuler' | 'wondercide';
+
+/** The affiliate network a merchant's links are tracked through. */
+export type MerchantNetwork = 'amazon' | 'impact' | 'awin';
 
 export type OfferStatus = 'active' | 'candidate' | 'unavailable';
 
@@ -22,15 +26,26 @@ export interface ChewyOffer extends AffiliateOfferBase {
 }
 
 /**
- * Aorkuler's affiliate program (run through Awin, see docs/affiliate/awin.md) — a direct-from-brand offer, not a marketplace
- * listing. The brand sells one product line, so there is no ASIN or catalog id to
- * carry; `url` is the tracked affiliate link and `canonicalUrl` the raw product page.
+ * A direct-from-brand offer tracked through Awin (see docs/affiliate/awin.md). The brand
+ * sells its own line, so there is no ASIN or catalog id to carry; `url` is the tracked
+ * affiliate link and `canonicalUrl` the raw product page. Build one with
+ * `buildAwinOffer()` in src/data/affiliate/awin.ts, never by hand.
  */
-export interface AorkulerOffer extends AffiliateOfferBase {
+interface AwinOfferBase extends AffiliateOfferBase {
+  canonicalUrl: string;
+}
+
+export interface AorkulerOffer extends AwinOfferBase {
   merchant: 'aorkuler';
 }
 
-export type AffiliateOffer = AmazonOffer | ChewyOffer | AorkulerOffer;
+export interface WondercideOffer extends AwinOfferBase {
+  merchant: 'wondercide';
+}
+
+export type AwinOffer = AorkulerOffer | WondercideOffer;
+
+export type AffiliateOffer = AmazonOffer | ChewyOffer | AwinOffer;
 
 export interface ProviderMetadata {
   readonly fetchedAt: string;

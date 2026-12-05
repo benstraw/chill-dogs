@@ -60,7 +60,7 @@ History: on bun 1.3.11, Bun's `fetch` opened the tunnel and then failed the TLS 
 
 | Command | Env vars | Outbound host | Runtime |
 |---|---|---|---|
-| `bun run dev` | none (PostHog silent without `PUBLIC_POSTHOG_KEY`) | none | — |
+| `bun run dev` | none (PostHog silent without `PUBLIC_POSTHOG_KEY`; Awin MasterTag silent without `PUBLIC_AWIN_MASTERTAG=true`) | none | — |
 | `bun run build` | `PUBLIC_SITE_URL`; `INDEXNOW_KEY` for the final submit step | `api.indexnow.org` (submit step only; self-skips unless `VERCEL_ENV=production`) | node |
 | `bun run test` / `test:smoke` / `test:coverage` | none | none | — |
 | `bun run check:amazon` | none | none — reads the local cache only | — |
