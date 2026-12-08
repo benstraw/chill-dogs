@@ -3227,6 +3227,17 @@
       "provider": "searchapi",
       "verdict": "unknown",
       "detail": "searchapi: quota; availability unknown."
+    },
+    {
+      "listing": "chewy:https://www.chewy.com/dp/2112062",
+      "at": "2026-12-08T02:45:50.849Z",
+      "source": "live",
+      "provider": "impact",
+      "verdict": "available",
+      "detail": "Impact-reported availability; feed data is not a real-time storefront guarantee.",
+      "identityVerified": true,
+      "title": "Pet Life Unlimited Dry Shampoo Refillable Applicator for Dogs, Blue",
+      "stock": "InStock"
     }
   ],
   "reviews": {},
@@ -5184,7 +5195,7 @@
       "integration": "impact",
       "run": "47973385056-1",
       "reserved": 10,
-      "used": 0,
+      "used": 3,
       "at": "2026-12-08T02:45:50.849Z"
     }
   ],
