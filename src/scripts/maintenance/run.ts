@@ -5,6 +5,7 @@ import { GitHubHistory, trustedRun } from './github';
 import { DAY, emptyState, lastObservation, reconcile, reserve, seedCaches, settleReservation, type Report, type State } from './model';
 import { checkAmazon, checkChewy, coverage, RequestBroker, type Fetcher } from './providers';
 import { renderHtml } from './report';
+import { awinMerchants } from '../../data/products/merchants';
 
 export interface RunOptions {
   root: string;
@@ -38,8 +39,10 @@ export async function runMaintenance(options: RunOptions): Promise<Report> {
     }
   }
   seedCaches(state, report.listings);
-  for (const merchant of ['amazon', 'chewy', 'aorkuler']) report.coverage[merchant] = coverage(report.listings.filter((l) => l.merchant === merchant).length);
-  report.coverage.aorkuler.detail = 'Manual editorial review; no automatic storefront requests.';
+  // Amazon and Chewy have provider checks; every Awin merchant is reviewed by hand, so a new
+  // one in the registry shows up here without an edit.
+  for (const merchant of ['amazon', 'chewy', ...awinMerchants().map((m) => m.id)]) report.coverage[merchant] = coverage(report.listings.filter((l) => l.merchant === merchant).length);
+  for (const { id } of awinMerchants()) report.coverage[id].detail = 'Manual editorial review; no automatic storefront requests.';
   if (options.publish) {
     if (!env.SERP_API_KEY?.trim() && !env.SERPAPI_KEY?.trim() && !env.SEARCHAPI_KEY?.trim()) report.coverage.amazon = { ...coverage(report.coverage.amazon.total, 'not configured', 'Set SERP_API_KEY and/or SEARCHAPI_KEY in Actions secrets.'), unconfigured: report.coverage.amazon.total, skipped: 0 };
     const missing = ['IMPACT_ACCOUNT_SID', 'IMPACT_AUTH_TOKEN', 'CHEWY_IMPACT_CAMPAIGN_ID', 'CHEWY_IMPACT_AD_ID', 'CHEWY_IMPACT_CATALOG_ID'].filter((key) => !env[key]?.trim());
