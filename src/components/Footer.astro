@@ -4,10 +4,15 @@ import EmailSignup from '@components/EmailSignup.astro';
 import { coolingConverterPageConfigs } from '@data/cooling-converter-pages';
 import { calmingConverterPages } from '@data/calming-converter-pages';
 import { relaxationConverterPages } from '@data/relaxation-converter-pages';
+import { awinMerchants } from '@data/products/merchants';
+import { PAID_FOR_ADVERTISING_URL } from '@data/affiliate/awin';
 import { ROUTES } from '@data/routes';
 import type { PageType } from '@utils/types';
 
 const currentYear = new Date().getFullYear();
+const awinNames = new Intl.ListFormat('en-US', { type: 'conjunction' }).format(
+  awinMerchants().map((merchant) => merchant.label),
+);
 const currentPath = normalizePath(Astro.url.pathname);
 
 const exploreLinks = [
@@ -172,6 +177,14 @@ const footerCategory = inferCategory(currentPath);
             decoding="async"
           />
         </a>
+      </div>
+      <div class="footer-affiliate-block">
+        <p>
+          Chill-Dogs also earns commissions through the Awin affiliate network from brands including
+          {awinNames}.
+          <a href={ROUTES.affiliateDisclosure}>Full affiliate disclosure</a>.
+          <a href={PAID_FOR_ADVERTISING_URL} target="_blank" rel="noopener noreferrer">Paid for advertising</a>.
+        </p>
       </div>
     </div>
 

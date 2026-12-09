@@ -1,3 +1,4 @@
+import type { MerchantId } from '../../data/products/types';
 import { createHash } from 'node:crypto';
 
 export const DAY = 86_400_000;
@@ -18,7 +19,7 @@ export interface Observation {
 }
 export interface Listing {
   key: string;
-  merchant: 'amazon' | 'chewy' | 'aorkuler';
+  merchant: MerchantId;
   id: string;
   url: string;
   canonicalUrl?: string;

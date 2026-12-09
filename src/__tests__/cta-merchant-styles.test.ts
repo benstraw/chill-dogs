@@ -72,6 +72,7 @@ describe('CTA merchant branding beats tone and variant', () => {
   const themeRules = rules.filter(
     (r) =>
       !r.selector.includes('data-merchant') &&
+      !r.selector.includes('data-network') &&
       /data-(tone|variant)/.test(r.selector) &&
       setsBackground(r)
   );
@@ -131,6 +132,47 @@ describe('CTA merchant branding beats tone and variant', () => {
         );
       }
     }
+  });
+});
+
+describe('Awin network default', () => {
+  const networkRules = rules.filter((r) => r.selector.includes("data-network='awin'") && setsBackground(r));
+  const themeRules = rules.filter(
+    (r) =>
+      !r.selector.includes('data-merchant') &&
+      !r.selector.includes('data-network') &&
+      /data-(tone|variant)/.test(r.selector) &&
+      setsBackground(r)
+  );
+
+  it('outranks every tone and variant rule, in each state', () => {
+    const stateOf = (selector: string) => (selector.match(/:[a-z-]+$/i) ?? [''])[0];
+    for (const state of new Set(networkRules.map((r) => stateOf(r.selector)))) {
+      const strongestTheme = themeRules
+        .filter((r) => stateOf(r.selector) === state)
+        .map((r) => specificity(r.selector))
+        .sort((a, b) => (outranks(a, b) ? -1 : 1))[0];
+      const strongestNetwork = networkRules
+        .filter((r) => stateOf(r.selector) === state)
+        .map((r) => specificity(r.selector))
+        .sort((a, b) => (outranks(a, b) ? -1 : 1))[0];
+      expect(outranks(strongestNetwork, strongestTheme), `awin${state}`).toBe(true);
+    }
+  });
+
+  it('sets the border shorthand like every merchant rule', () => {
+    expect(networkRules.length).toBeGreaterThan(0);
+    for (const rule of networkRules) {
+      expect(rule.body, `${rule.selector} must set the border shorthand`).toMatch(/(^|;)\s*border\s*:/);
+    }
+  });
+
+  it('comes before every per-merchant override, so a branded Awin merchant wins at equal specificity', () => {
+    const css = readFileSync(cssPath, 'utf8');
+    const networkAt = css.indexOf("data-network='awin']");
+    const firstMerchantAt = css.indexOf("data-merchant='aorkuler']");
+    expect(networkAt).toBeGreaterThan(-1);
+    expect(networkAt).toBeLessThan(firstMerchantAt);
   });
 });
 

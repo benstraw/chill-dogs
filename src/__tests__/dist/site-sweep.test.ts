@@ -14,7 +14,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { pillarThemes } from '../../data/pillar-themes';
-import { merchants } from '../../data/products/merchants';
+import { awinMerchants, merchants } from '../../data/products/merchants';
 import { MIDDLEWARE_ONLY_ROUTES, ROUTES } from '../../data/routes';
 import { RHYS_APPROVED_PRODUCT_IDS, RHYS_APPROVED_REVIEWS, rhysApprovedProductId } from '../../data/products/rhys-approved';
 import { getArticleSitemapSection } from '../../data/sitemap-inventory';
@@ -42,7 +42,12 @@ const OG_TITLE = { min: 40, max: 65 };
 const OG_DESC = { min: 100, max: 165 };
 
 /** Hosts where a click can earn a commission. Short links count: amzn.to, a.co. */
-const AFFILIATE_HOST = /^(?:www\.)?(?:amazon\.[a-z.]+|amzn\.to|a\.co|awin1\.com|aorkuler\.com|chewy\.com|chewy\.sjv\.io)$/;
+const escapeHost = (host: string) => host.replace(/\./g, '\\.');
+/** Awin advertisers come from the merchant registry, so a new one is covered with no edit here. */
+const AWIN_MERCHANT_DOMAINS = awinMerchants().map((merchant) => merchant.domain);
+const AFFILIATE_HOST = new RegExp(
+  `^(?:www\\.)?(?:amazon\\.[a-z.]+|amzn\\.to|a\\.co|awin1\\.com|chewy\\.com|chewy\\.sjv\\.io|${AWIN_MERCHANT_DOMAINS.map(escapeHost).join('|')})$`,
+);
 const AMAZON_HOST = /^(?:www\.)?(?:amazon\.[a-z.]+|amzn\.to|a\.co)$/;
 
 function outboundUrl(href: string): URL | undefined {
@@ -73,7 +78,7 @@ type Bucket =
   | 'amazonTag'
   | 'affiliateUntracked'
   | 'amazonProductData'
-  | 'aorkulerDirect'
+  | 'awinMerchantDirect'
   | 'variantTag'
   | 'relatedLinks'
   | 'pillarTheme'
@@ -88,7 +93,7 @@ type Bucket =
 const failures = Object.fromEntries(
   ([
     'rhysApproved', 'paragraphs', 'escapedHtml', 'h1', 'canonical', 'metaDescription', 'ogImage', 'jsonLdPresent', 'brokenLinks',
-    'blockingCss', 'ogTitleLength', 'ogDescLength', 'amazonEvent', 'amazonTag', 'affiliateUntracked', 'amazonProductData', 'aorkulerDirect', 'variantTag',
+    'blockingCss', 'ogTitleLength', 'ogDescLength', 'amazonEvent', 'amazonTag', 'affiliateUntracked', 'amazonProductData', 'awinMerchantDirect', 'variantTag',
     'relatedLinks', 'pillarTheme', 'jsonLdInvalid', 'offerSeller', 'disclosure', 'missingAssets', 'reviewRating', 'affiliateAttrs', 'breadcrumbs',
   ] as Bucket[]).map((b) => [b, [] as string[]]),
 ) as Record<Bucket, string[]>;
@@ -123,16 +128,20 @@ function localAssetExists(src: string): boolean | undefined {
 /** Disclosure copy written inline rather than through a disclosure component. */
 const DISCLOSURE_TEXT = /As an Amazon Associate|contains affiliate links|affiliate links? (?:to|on)|earn (?:a (?:small )?)?commissions?/i;
 
-/** Merchant label for an offer URL, by host. Unknown hosts are not judged. */
+/** Merchant label for an offer URL: by host, or for an awin1.com tracking link by its `awinmid` advertiser id. */
 const SELLER_BY_HOST: Array<[RegExp, string]> = [
   [/(^|\.)amazon\.com$/, merchants.amazon.label],
   [/(^|\.)(chewy\.com|chewy\.sjv\.io)$/, merchants.chewy.label],
-  [/(^|\.)(aorkuler\.com|awin1\.com)$/, merchants.aorkuler.label],
+  ...awinMerchants().map((merchant): [RegExp, string] => [new RegExp(`(^|\\.)${escapeHost(merchant.domain)}$`), merchant.label]),
 ];
 function expectedSeller(url: string): string | undefined {
   try {
-    const host = new URL(url).hostname;
-    return SELLER_BY_HOST.find(([re]) => re.test(host))?.[1];
+    const parsed = new URL(url);
+    if (/(^|\.)awin1\.com$/.test(parsed.hostname)) {
+      const advertiserId = parsed.searchParams.get('awinmid');
+      return awinMerchants().find((merchant) => merchant.awinAdvertiserId === advertiserId)?.label;
+    }
+    return SELLER_BY_HOST.find(([re]) => re.test(parsed.hostname))?.[1];
   } catch {
     return undefined;
   }
@@ -434,7 +443,9 @@ for (const { rel, html } of pages) {
     if (AMAZON_HOST.test(url.hostname) && url.searchParams.get('tag') !== 'chill-dogs-20') {
       (isChip ? failures.variantTag : failures.amazonTag).push(`${where} (tag=${url.searchParams.get('tag') ?? 'none'})`);
     }
-    if (url.hostname.endsWith('aorkuler.com')) failures.aorkulerDirect.push(where);
+    if (AWIN_MERCHANT_DOMAINS.some((domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`))) {
+      failures.awinMerchantDirect.push(where);
+    }
 
     if (isChip) {
       if (!sponsored) failures.affiliateUntracked.push(`${where}: variant chip without rel="sponsored"`);
@@ -582,8 +593,8 @@ describe('site sweep: every built page', () => {
     expect(failures.amazonProductData, report('amazonProductData', 'pass data-product-name (and data-asin) to AffiliateLink')).toEqual([]);
   });
 
-  it('never links to aorkuler.com directly (the Awin link earns the commission)', () => {
-    expect(failures.aorkulerDirect, report('aorkulerDirect', 'use the Awin tracking URL from the Aorkuler offer')).toEqual([]);
+  it('never links to an Awin merchant directly (the Awin link earns the commission)', () => {
+    expect(failures.awinMerchantDirect, report('awinMerchantDirect', 'use buildAwinOffer() from src/data/affiliate/awin.ts')).toEqual([]);
   });
 
   it('every variant chip carries the associate tag', () => {

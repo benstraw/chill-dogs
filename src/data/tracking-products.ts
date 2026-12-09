@@ -1,3 +1,4 @@
+import { buildAwinOffer } from './affiliate/awin';
 import type { AffiliateOffer, HandsOnReview } from './products/types';
 
 export type TrackerType = 'cellular' | 'off-grid' | 'bluetooth';
@@ -49,15 +50,14 @@ export interface AccessoryProduct {
 
 /**
  * Aorkuler sells through Awin (advertiser id 69556, our publisher id 3019981).
- * `AORKULER_AWIN_URL` is the Awin deep link generated in Awin's Link Builder for
- * the product page below; it is the click-through URL that earns commission.
+ * `AORKULER_AWIN_URL` is the Awin deep link for the product page below, built by
+ * `buildAwinOffer()` (src/data/affiliate/awin.ts); it is the click-through URL that earns commission.
  * `AORKULER_PRODUCT_URL` is the raw page it lands on, used for structured data and
  * as the offer's `canonicalUrl`. Deep links are per destination: a different
- * Aorkuler page needs a new link from Awin's Link Builder (Toolbox > Link Builder).
+ * Aorkuler page is another `buildAwinOffer()` call.
  */
 export const AORKULER_PRODUCT_URL = 'https://aorkuler.com/products/aorkuler-dog-gps-tracker';
-export const AORKULER_AWIN_URL =
-  'https://www.awin1.com/cread.php?awinmid=69556&awinaffid=3019981&ued=https%3A%2F%2Faorkuler.com%2Fproducts%2Faorkuler-dog-gps-tracker';
+export const AORKULER_AWIN_URL = buildAwinOffer('aorkuler', AORKULER_PRODUCT_URL).url;
 
 export const trackerProducts: TrackerProduct[] = [
   // ── Cellular ──────────────────────────────────────────────────────────────
