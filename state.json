@@ -3402,6 +3402,14 @@
       "detail": "Stock not supplied or not recognized.",
       "identityVerified": true,
       "title": "GPS Dog Tracker, Off-Grid Long-Range Pet Tracking System with No Cellular or Monthly Fees, Waterproof Collar for Hiking, Farms & Remote Areas - Yellow"
+    },
+    {
+      "listing": "amazon:B0F2MZKY5Z",
+      "at": "2026-12-15T10:32:16.705Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "identity-mismatch",
+      "detail": "Returned ASIN B0F2MYP4L9 differs from requested ASIN."
     }
   ],
   "reviews": {},
@@ -5376,7 +5384,7 @@
       "integration": "amazon",
       "run": "49519490206-1",
       "reserved": 25,
-      "used": 8,
+      "used": 9,
       "at": "2026-12-15T10:32:16.705Z"
     }
   ],
