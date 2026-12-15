@@ -3470,6 +3470,17 @@
       "source": "live",
       "verdict": "identity-mismatch",
       "detail": "Returned ASIN B0FWC8MGF3 differs from requested ASIN."
+    },
+    {
+      "listing": "amazon:B0FWC8MGF3",
+      "at": "2026-12-15T10:32:16.705Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "unknown",
+      "detail": "Stock not supplied or not recognized.",
+      "identityVerified": true,
+      "title": "COZY KISS Orthopedic Dog Bed for Large Sized Dogs, L Shaped 36x27 inch",
+      "stock": "Only 4 left in stock - order soon."
     }
   ],
   "reviews": {},
@@ -5444,7 +5455,7 @@
       "integration": "amazon",
       "run": "49519490206-1",
       "reserved": 25,
-      "used": 15,
+      "used": 16,
       "at": "2026-12-15T10:32:16.705Z"
     }
   ],
