@@ -3443,6 +3443,14 @@
       "identityVerified": true,
       "title": "EHEYCIGA Orthopedic XL Dog Bed for Large Dog, Memory Foam Dog Couch, Grey",
       "stock": "Only 3 left in stock - order soon."
+    },
+    {
+      "listing": "amazon:B0F2SYQR67",
+      "at": "2026-12-15T10:32:16.705Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "identity-mismatch",
+      "detail": "Returned ASIN B0DF2PYMMZ differs from requested ASIN."
     }
   ],
   "reviews": {},
@@ -5417,7 +5425,7 @@
       "integration": "amazon",
       "run": "49519490206-1",
       "reserved": 25,
-      "used": 12,
+      "used": 13,
       "at": "2026-12-15T10:32:16.705Z"
     }
   ],
