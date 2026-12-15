@@ -3544,6 +3544,17 @@
       "source": "live",
       "verdict": "identity-mismatch",
       "detail": "Returned ASIN B0G2YJ9KK2 differs from requested ASIN."
+    },
+    {
+      "listing": "amazon:B003KK60R4",
+      "at": "2026-12-15T10:32:16.705Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "available",
+      "detail": "Recognized product and explicit provider availability.",
+      "identityVerified": true,
+      "title": "K&H Dog Cooling Mat, Cool Bed III - Large 44x32in Chill Blue",
+      "stock": "In Stock"
     }
   ],
   "reviews": {},
@@ -5518,7 +5529,7 @@
       "integration": "amazon",
       "run": "49519490206-1",
       "reserved": 25,
-      "used": 22,
+      "used": 23,
       "at": "2026-12-15T10:32:16.705Z"
     }
   ],
