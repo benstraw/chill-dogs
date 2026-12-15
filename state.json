@@ -3536,6 +3536,14 @@
       "identityVerified": true,
       "title": "OhGeni Orthopedic Large Dog Bed, Reversible Memory Foam, 44 inch-XXL(Gray)",
       "stock": "In Stock"
+    },
+    {
+      "listing": "amazon:B006NONHNE",
+      "at": "2026-12-15T10:32:16.705Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "identity-mismatch",
+      "detail": "Returned ASIN B0G2YJ9KK2 differs from requested ASIN."
     }
   ],
   "reviews": {},
@@ -5510,7 +5518,7 @@
       "integration": "amazon",
       "run": "49519490206-1",
       "reserved": 25,
-      "used": 21,
+      "used": 22,
       "at": "2026-12-15T10:32:16.705Z"
     }
   ],
