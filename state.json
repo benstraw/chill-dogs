@@ -3676,6 +3676,14 @@
       "identityVerified": true,
       "title": "KYEESE 2Pack Dog Cooling Bandana Dog Scarf for Small Medium Large Dogs",
       "stock": "In Stock"
+    },
+    {
+      "listing": "amazon:B09MSMSP69",
+      "at": "2026-12-21T21:26:07.729Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "identity-mismatch",
+      "detail": "Returned ASIN B0DN4JBXSD differs from requested ASIN."
     }
   ],
   "reviews": {},
@@ -5706,7 +5714,7 @@
       "integration": "amazon",
       "run": "50902808073-1",
       "reserved": 25,
-      "used": 1,
+      "used": 2,
       "at": "2026-12-21T21:26:07.729Z"
     }
   ],
