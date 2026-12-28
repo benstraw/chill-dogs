@@ -3848,6 +3848,14 @@
       "identityVerified": true,
       "title": "Orthopedic Cooling Dog Beds Large Sized Dog, Q-Max>0.5 Cooling Mat with Removable Washable Cover, Breathable Egg Crate Foam Non-Slip Summer Pad for for Furry Pets Outdoor, 36x27 Inch, Grey",
       "stock": "Currently unavailable."
+    },
+    {
+      "listing": "amazon:B0F2MZKY5Z",
+      "at": "2026-12-28T23:11:03.859Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "identity-mismatch",
+      "detail": "Returned ASIN B0F2MYP4L9 differs from requested ASIN."
     }
   ],
   "reviews": {},
@@ -5886,7 +5894,7 @@
       "integration": "amazon",
       "run": "52405775526-1",
       "reserved": 25,
-      "used": 2,
+      "used": 3,
       "at": "2026-12-28T23:11:03.859Z"
     }
   ],
