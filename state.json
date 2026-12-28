@@ -4078,6 +4078,14 @@
       "identityVerified": true,
       "title": "Garmin Alpha® LTE, Cellular Technology Dog Tracker",
       "stock": "Only 9 left in stock - order soon."
+    },
+    {
+      "listing": "amazon:B0FH8GDBLX",
+      "at": "2026-12-28T23:11:03.859Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "identity-mismatch",
+      "detail": "Returned ASIN B0HJ3XJFQ7 differs from requested ASIN."
     }
   ],
   "reviews": {},
@@ -6116,7 +6124,7 @@
       "integration": "amazon",
       "run": "52405775526-1",
       "reserved": 25,
-      "used": 24,
+      "used": 25,
       "at": "2026-12-28T23:11:03.859Z"
     }
   ],
