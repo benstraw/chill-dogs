@@ -3927,6 +3927,14 @@
       "identityVerified": true,
       "title": "Reversible Dog Anxiety Vest, Calming Thunder Jacket with Hood, S",
       "stock": "In Stock"
+    },
+    {
+      "listing": "amazon:B0G2BQGTQ7",
+      "at": "2026-12-28T23:11:03.859Z",
+      "provider": "serpapi",
+      "source": "live",
+      "verdict": "identity-mismatch",
+      "detail": "Returned ASIN B0G2BLW9GN differs from requested ASIN."
     }
   ],
   "reviews": {},
@@ -5965,7 +5973,7 @@
       "integration": "amazon",
       "run": "52405775526-1",
       "reserved": 25,
-      "used": 10,
+      "used": 11,
       "at": "2026-12-28T23:11:03.859Z"
     }
   ],
